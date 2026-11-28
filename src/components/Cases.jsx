@@ -3,7 +3,7 @@
 // Each case reads business -> problem -> what I did -> result. Results are not invented: until there is
 // a real figure in project.outcome, the result row is left out.
 // (project.result is a different thing: the "try it" hint used on the portfolio page.)
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -13,6 +13,19 @@ export default function Cases({ projects, navigate, Showcase }) {
   const total = projects.length;
   const project = projects[active];
   const go = (step) => setActive((current) => (current + step + total) % total);
+
+  // The arrows sit on the case image, inside the animated case, so they remount on every change.
+  // Remember which arrow had focus and give it back once the new case is in: Tab + Enter keeps working.
+  const panelRef = useRef(null);
+  const focusedArrow = useRef(null);
+  const restoreArrowFocus = () => {
+    const label = focusedArrow.current;
+    if (!label) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      panelRef.current?.querySelector(`.case-arrow[aria-label="${label}"]`)?.focus();
+    });
+  };
 
   const swap = reduce
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
@@ -44,14 +57,33 @@ export default function Cases({ projects, navigate, Showcase }) {
 
       <div className="cases-grid">
         {/* One case at a time, moved with the previous and next arrows. */}
-        <div className="case-panel" role="region" aria-roledescription="carrusel" aria-label="Proyectos" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
+        <div ref={panelRef} className="case-panel" role="region" aria-roledescription="carrusel" aria-label="Proyectos" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false} onExitComplete={restoreArrowFocus}>
             <motion.div key={project.name} {...swap}>
               <h3 className="case-name">
                 {project.name} <span className="case-type">{project.webType}</span>
               </h3>
-              <div className="case-preview">
-                <Showcase project={project} eager={active === 0} active />
+              <div className="case-stage">
+                <div className="case-preview">
+                  <Showcase project={project} eager={active === 0} active />
+                </div>
+                <div
+                  className="case-nav"
+                  onFocus={(event) => {
+                    focusedArrow.current = event.target.getAttribute("aria-label");
+                  }}
+                  onBlur={(event) => {
+                    // A blur with no new target means the swap removed the arrow: keep it to restore focus.
+                    if (event.relatedTarget) focusedArrow.current = null;
+                  }}
+                >
+                  <button type="button" onClick={() => go(-1)} aria-label="Caso anterior" className="case-arrow">
+                    <ArrowLeft size={22} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => go(1)} aria-label="Caso siguiente" className="case-arrow">
+                    <ArrowRight size={22} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <dl className="case-story">
@@ -84,18 +116,6 @@ export default function Cases({ projects, navigate, Showcase }) {
               )}
             </motion.div>
           </AnimatePresence>
-
-          <div className="case-nav">
-            <button type="button" onClick={() => go(-1)} aria-label="Caso anterior" className="case-arrow">
-              <ArrowLeft size={22} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-            <p className="case-count" aria-hidden="true">
-              {active + 1} / {total}
-            </p>
-            <button type="button" onClick={() => go(1)} aria-label="Caso siguiente" className="case-arrow">
-              <ArrowRight size={22} strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </div>
         </div>
       </div>
     </section>

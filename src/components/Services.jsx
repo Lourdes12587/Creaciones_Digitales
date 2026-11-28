@@ -9,7 +9,8 @@ import useLetterField from "./useLetterField";
 const TITLE = ["Webs que captan", "clientes y", "automatizaciones", "que trabajan solas"];
 const LINES = [0, 1, 2, 3];
 
-export default function Services({ navigate, schema, catalog, catalogPage }) {
+// summary: cards shown above the tabs; children: blocks shown after the tab panels.
+export default function Services({ navigate, schema, catalog, catalogPage, summary, children }) {
   const headRef = useRef(null);
   const titleRef = useRef(null);
   useLetterField(headRef, titleRef);
@@ -70,6 +71,7 @@ export default function Services({ navigate, schema, catalog, catalogPage }) {
       {/* As in the original home page: two tabs, Desarrollo web and Automatizaciones, each showing every
           service as a card (hook, what it is, what it includes, how long it takes), in the current design. */}
       <div className="services-body section wrap">
+        {summary}
         <div role="tablist" aria-label="Servicios" className="services-tabs" onKeyDown={handleTabKey}>
           {catalog.map((block) => (
             <button
@@ -122,6 +124,7 @@ export default function Services({ navigate, schema, catalog, catalogPage }) {
             </div>
           );
         })}
+        {children}
       </div>
     </section>
   );

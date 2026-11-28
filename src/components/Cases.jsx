@@ -7,7 +7,8 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-export default function Cases({ projects, navigate, Showcase }) {
+// children: content shown after the carousel, still inside the section.
+export default function Cases({ projects, navigate, Showcase, children }) {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const total = projects.length;
@@ -118,6 +119,7 @@ export default function Cases({ projects, navigate, Showcase }) {
           </AnimatePresence>
         </div>
       </div>
+      {children}
     </section>
   );
 }

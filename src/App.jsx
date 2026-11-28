@@ -8,6 +8,7 @@ import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Cases from "./components/Cases";
 import Process from "./components/Process";
+import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
 import portfolioBlueIslandTablet from "./assets/portfolio-blue-island-tablet.webp";
@@ -650,8 +651,18 @@ function App({ initialRoute }) {
         ) : (
           <>
             <Hero navigate={navigate} goToSection={goToSection} />
-            <Services navigate={navigate} schema={servicesSchema} catalog={serviceCatalog} catalogPage={catalogPage} />
-            <Cases projects={portfolioProjects} navigate={navigate} Showcase={DeviceShowcase} />
+            <Services
+              navigate={navigate}
+              schema={servicesSchema}
+              catalog={serviceCatalog}
+              catalogPage={catalogPage}
+              summary={<ServiceSummary navigate={navigate} />}
+            >
+              <SectorsAndReasons />
+            </Services>
+            <Cases projects={portfolioProjects} navigate={navigate} Showcase={DeviceShowcase}>
+              <WeeklyTaskCta />
+            </Cases>
             <Process />
             <Faq items={homeFaqs} />
             <Contact selectedService={selectedService} onServiceChange={setSelectedService} navigate={navigate} />

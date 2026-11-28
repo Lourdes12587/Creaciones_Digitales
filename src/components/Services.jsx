@@ -1,5 +1,5 @@
-// Home services as in the original page: two tabs (web development, automations) with every service as a
-// card, in the current dark design. Each tab links to the page of its category. No prices here.
+// Home services: two summary cards (web development, automations) choose which category's detailed
+// cards are shown below them, in the current dark design. No prices here.
 // The opening repeats the hero's design: thin vertical lines on the right and a large title aligned
 // with the logo whose letters move away from the pointer and catch the light.
 import { Fragment, useRef, useState } from "react";
@@ -9,29 +9,12 @@ import useLetterField from "./useLetterField";
 const TITLE = ["Webs que captan", "clientes y", "automatizaciones", "que trabajan solas"];
 const LINES = [0, 1, 2, 3];
 
-// summary: cards shown above the tabs; children: blocks shown after the tab panels.
-export default function Services({ navigate, schema, catalog, catalogPage, summary, children }) {
+// summary({ activeId, onSelect }): the cards that pick a category; children: blocks shown after the cards.
+export default function Services({ schema, catalog, summary, children }) {
   const headRef = useRef(null);
   const titleRef = useRef(null);
   useLetterField(headRef, titleRef);
   const [activeId, setActiveId] = useState(catalog[0].id);
-
-  // Arrow keys, Home and End move between the tabs (WAI-ARIA tabs pattern, automatic activation).
-  function handleTabKey(event) {
-    const index = catalog.findIndex((block) => block.id === activeId);
-    const last = catalog.length - 1;
-    const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setActiveId(catalog[next].id);
-    document.getElementById(`pestana-${catalog[next].id}`)?.focus();
-  }
-
-  function open(event, path) {
-    event.preventDefault();
-    navigate(path);
-  }
-
   return (
     <section id="servicios" aria-labelledby="servicios-title" className="services">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
@@ -68,62 +51,30 @@ export default function Services({ navigate, schema, catalog, catalogPage, summa
         </p>
       </div>
 
-      {/* As in the original home page: two tabs, Desarrollo web and Automatizaciones, each showing every
-          service as a card (hook, what it is, what it includes, how long it takes), in the current design. */}
+      {/* The detailed cards of the chosen category (hook, what it is, what it includes, how long it takes).
+          The other category stays in the HTML, hidden, so search engines still read every service. */}
       <div className="services-body section wrap">
-        {summary}
-        <div role="tablist" aria-label="Servicios" className="services-tabs" onKeyDown={handleTabKey}>
-          {catalog.map((block) => (
-            <button
-              key={block.id}
-              id={`pestana-${block.id}`}
-              type="button"
-              role="tab"
-              aria-selected={block.id === activeId}
-              aria-controls={`panel-${block.id}`}
-              tabIndex={block.id === activeId ? 0 : -1}
-              onClick={() => setActiveId(block.id)}
-              className="services-tab"
-            >
-              {block.tab}
-            </button>
-          ))}
-        </div>
-
-        {catalog.map((block) => {
-          const page = catalogPage[block.id];
-          return (
-            <div key={block.id} id={`panel-${block.id}`} role="tabpanel" aria-labelledby={`pestana-${block.id}`} hidden={block.id !== activeId} className="services-panel">
-              <div className="services-panel-head">
-                <p className="services-panel-intro">{block.intro}</p>
-                <a href={page} onClick={(event) => open(event, page)} className="service-link">
-                  {block.id === "web" ? "Todo sobre desarrollo web" : "Todo sobre automatizaciones"}{" "}
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </div>
-              <ul className="catalog-grid">
-                {block.items.map((item) => (
-                  <li key={item.name} className={`catalog-card${item.featured ? " is-featured" : ""}`}>
-                    <h3 className="catalog-name">{item.name}</h3>
-                    <p className="catalog-hook">{item.hook}</p>
-                    <p className="catalog-text">{item.text}</p>
-                    <p className="catalog-includes-title">Qué incluye</p>
-                    <ul className="catalog-includes">
-                      {item.includes.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                    <div className="catalog-foot">
-                      <p className="catalog-time">Plazo: {item.time}.</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+        {summary({ activeId, onSelect: setActiveId })}
+        {catalog.map((block) => (
+          <ul key={block.id} id={`servicios-${block.id}`} aria-label={block.tab} hidden={block.id !== activeId} className="catalog-grid">
+            {block.items.map((item) => (
+              <li key={item.name} className={`catalog-card${item.featured ? " is-featured" : ""}`}>
+                <h3 className="catalog-name">{item.name}</h3>
+                <p className="catalog-hook">{item.hook}</p>
+                <p className="catalog-text">{item.text}</p>
+                <p className="catalog-includes-title">Qué incluye</p>
+                <ul className="catalog-includes">
+                  {item.includes.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <div className="catalog-foot">
+                  <p className="catalog-time">Plazo: {item.time}.</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
         {children}
       </div>
     </section>

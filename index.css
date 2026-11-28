@@ -1988,6 +1988,41 @@
   color: var(--color-accent);
 }
 
+/* The card picks which detailed cards are shown below: the chosen one lifts, the other stays flat. */
+.summary-card {
+  cursor: pointer;
+  transition: box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out);
+}
+
+.summary-card:not(.is-active) {
+  box-shadow: none;
+}
+
+.summary-card:not(.is-active):hover {
+  translate: -2px -2px;
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.summary-card.is-active {
+  translate: -4px -4px;
+  box-shadow: 8px 8px 0 var(--color-accent);
+}
+
+/* display: grid on .catalog-grid would otherwise override the hidden attribute. */
+.catalog-grid[hidden] {
+  display: none;
+}
+
+.summary-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .summary-text {
   margin-top: 16px;
   line-height: 1.6;

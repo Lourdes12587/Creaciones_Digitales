@@ -5,6 +5,7 @@
 const summaries = [
   {
     id: "web",
+    block: "web",
     title: "Desarrollo web",
     text: "Webs a medida, rápidas y fáciles de usar, pensadas para que tus clientes te escriban, reserven o compren. Sin plantillas genéricas: cada web se hace para tu negocio.",
     items: ["Webs corporativas y landing pages", "Webs con reservas online", "Tiendas online", "Lista para aparecer en Google"],
@@ -13,6 +14,7 @@ const summaries = [
   },
   {
     id: "auto",
+    block: "automatizaciones",
     title: "Automatizaciones",
     text: "Conecto las herramientas que ya usas para que las tareas repetitivas se hagan solas y no se te escape ningún cliente.",
     items: ["Agenda con recordatorios por WhatsApp", "Seguimiento de clientes", "Presupuestos automáticos", "Agente de IA en WhatsApp"],
@@ -41,12 +43,26 @@ const reasons = [
   ["30 días de soporte incluidos", "y documentación para que no dependas de mí."],
 ];
 
-export function ServiceSummary({ navigate }) {
+// Clicking a card (anywhere but its button, which opens the service page) shows that category's
+// detailed cards below. The title is the real button, for keyboard and screen reader users.
+export function ServiceSummary({ navigate, activeId, onSelect }) {
   return (
     <ul className="summary-grid">
       {summaries.map((card, index) => (
-        <li key={card.id} data-reveal style={{ "--d": index }} className={`summary-card summary-${card.id}`}>
-          <h3 className="summary-title">{card.title}</h3>
+        <li
+          key={card.id}
+          data-reveal
+          style={{ "--d": index }}
+          onClick={(event) => {
+            if (!event.target.closest("a")) onSelect(card.block);
+          }}
+          className={`summary-card summary-${card.id}${card.block === activeId ? " is-active" : ""}`}
+        >
+          <h3 className="summary-title">
+            <button type="button" aria-expanded={card.block === activeId} aria-controls={`servicios-${card.block}`} className="summary-toggle">
+              {card.title}
+            </button>
+          </h3>
           <p className="summary-text">{card.text}</p>
           <ul className="catalog-includes">
             {card.items.map((item) => (

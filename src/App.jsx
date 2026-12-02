@@ -410,6 +410,28 @@ const homeFaqs = [
 
 const portfolioProjects = [
   {
+    title: "Tienda online con carrito, pasarela de pago y envíos",
+    problem: "Vender ropa online y gestionar la tienda sin depender de nadie para cada cambio.",
+    category: "Tienda online",
+    // Pending: admin demo URL and the gateway test card.
+    url: "https://delux-wine.vercel.app/",
+    urlLabel: "Ver la tienda",
+    adminUrl: "",
+    adminLabel: "Entrar al panel de prueba",
+    testCard: "",
+    summary: "E-commerce de moda con todo el recorrido de compra y un panel de administración para gestionar la tienda sin depender de nadie.",
+    tags: ["Catálogo por categorías", "Buscador de productos", "Lista de deseos", "Cuenta de cliente", "Carrito y pago en modo de prueba"],
+    image: portfolioDelux,
+    fullImage: true,
+    screens: [
+      [portfolioDelux, "Portada"],
+      [shotLuxNovedades, "Novedades"],
+      [shotLuxCarrito, "Producto y carrito"],
+    ],
+    name: "DE LUX",
+    webType: "Tienda online",
+  },
+  {
     title: "Reservas de barco que no se pierden entre mensajes",
     // Problem drafted from the project's own title and summary: review before launch.
     problem: "Las solicitudes de reserva llegaban por mensajes sueltos y se perdían las de quien no contestaba.",
@@ -496,28 +518,6 @@ const portfolioProjects = [
     ],
     name: "You Eyes",
     webType: "Medio digital",
-  },
-  {
-    title: "Tienda online con carrito, pasarela de pago y envíos",
-    problem: "Vender ropa online y gestionar la tienda sin depender de nadie para cada cambio.",
-    category: "Tienda online",
-    // Pending: public store URL, admin demo URL and the gateway test card.
-    url: "",
-    urlLabel: "Ver la tienda",
-    adminUrl: "",
-    adminLabel: "Entrar al panel de prueba",
-    testCard: "",
-    summary: "E-commerce de moda con todo el recorrido de compra y un panel de administración para gestionar la tienda sin depender de nadie.",
-    tags: ["Catálogo por categorías", "Buscador de productos", "Lista de deseos", "Cuenta de cliente", "Carrito y pago en modo de prueba"],
-    image: portfolioDelux,
-    fullImage: true,
-    screens: [
-      [portfolioDelux, "Portada"],
-      [shotLuxNovedades, "Novedades"],
-      [shotLuxCarrito, "Producto y carrito"],
-    ],
-    name: "DE LUX",
-    webType: "Tienda online",
   },
 ];
 

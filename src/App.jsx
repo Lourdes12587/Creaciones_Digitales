@@ -58,9 +58,15 @@ import shotDogReservarMobile from "./assets/pantallas/dog-reservar-mobile.webp";
 import shotDogServicios from "./assets/pantallas/dog-servicios.webp";
 import shotDogServiciosTablet from "./assets/pantallas/dog-servicios-tablet.webp";
 import shotDogServiciosMobile from "./assets/pantallas/dog-servicios-mobile.webp";
+import shotLuxPortada from "./assets/pantallas/lux-portada.webp";
+import shotLuxPortadaTablet from "./assets/pantallas/lux-portada-tablet.webp";
+import shotLuxPortadaMobile from "./assets/pantallas/lux-portada-mobile.webp";
 import shotLuxNovedades from "./assets/pantallas/lux-novedades.webp";
-import shotLuxCarrito from "./assets/pantallas/lux-carrito.webp";
-import portfolioDelux from "./assets/portfolio-delux-full.webp";
+import shotLuxNovedadesTablet from "./assets/pantallas/lux-novedades-tablet.webp";
+import shotLuxNovedadesMobile from "./assets/pantallas/lux-novedades-mobile.webp";
+import shotLuxProducto from "./assets/pantallas/lux-producto.webp";
+import shotLuxProductoTablet from "./assets/pantallas/lux-producto-tablet.webp";
+import shotLuxProductoMobile from "./assets/pantallas/lux-producto-mobile.webp";
 
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
@@ -421,12 +427,13 @@ const portfolioProjects = [
     testCard: "",
     summary: "E-commerce de moda con todo el recorrido de compra y un panel de administración para gestionar la tienda sin depender de nadie.",
     tags: ["Catálogo por categorías", "Buscador de productos", "Lista de deseos", "Cuenta de cliente", "Carrito y pago en modo de prueba"],
-    image: portfolioDelux,
-    fullImage: true,
+    image: shotLuxPortada,
+    tablet: shotLuxPortadaTablet,
+    mobile: shotLuxPortadaMobile,
     screens: [
-      [portfolioDelux, "Portada"],
-      [shotLuxNovedades, "Novedades"],
-      [shotLuxCarrito, "Producto y carrito"],
+      [shotLuxPortada, "Portada", shotLuxPortadaTablet, shotLuxPortadaMobile],
+      [shotLuxNovedades, "Novedades", shotLuxNovedadesTablet, shotLuxNovedadesMobile],
+      [shotLuxProducto, "Ficha de producto", shotLuxProductoTablet, shotLuxProductoMobile],
     ],
     name: "DE LUX",
     webType: "Tienda online",

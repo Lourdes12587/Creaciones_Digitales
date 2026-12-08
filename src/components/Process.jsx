@@ -1,6 +1,6 @@
 // "Cómo trabajo": the four steps as a vertical timeline whose line draws itself as you scroll
 // (pattern from the 21st.dev "Scroll animated timeline", driven here by Motion's useScroll).
-// The content is the WhatsApp-style conversation the site already had.
+// The content is the conversation the site already had; the last step shows a sample reminder email.
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 
@@ -72,20 +72,14 @@ export default function Process() {
             )}
 
             {step.chat && (
-              <div data-reveal data-ui style={{ "--d": 2 }} className="process-phone" aria-label="Ejemplo del recordatorio por WhatsApp que recibe un cliente">
-                <div className="wa-bubble">
-                  <p>Hola Marta, te recordamos tu cita de mañana a las 10:30. Responde 1 para confirmarla o 2 para cambiarla.</p>
-                  <p className="wa-time">9:00</p>
-                </div>
-                <div className="wa-bubble wa-me">
-                  <p>1</p>
-                  <p className="wa-time">9:04</p>
-                </div>
-                <div className="wa-bubble">
-                  <p>Perfecto, cita confirmada. ¡Hasta mañana!</p>
-                  <p className="wa-time">9:04</p>
-                </div>
-                <p className="process-note">Ejemplo de recordatorio, 24 horas antes de la cita.</p>
+              <div data-reveal data-ui style={{ "--d": 2 }} className="process-phone process-mail" aria-label="Ejemplo del recordatorio por email que recibe un cliente">
+                <p className="mail-subject">Recordatorio: tu cita de mañana a las 10:30</p>
+                <p className="mail-from">De: tu negocio · 9:00</p>
+                <p className="mail-body">Hola Marta, te recordamos tu cita de mañana a las 10:30. Si no puedes venir, cámbiala o cancélala desde aquí, sin llamar.</p>
+                <p className="mail-actions" aria-hidden="true">
+                  <span className="mail-btn">Cambiar o cancelar</span>
+                </p>
+                <p className="process-note">Ejemplo de recordatorio por email, 24 horas antes de la cita. WhatsApp, como extra opcional.</p>
               </div>
             )}
           </li>

@@ -7,6 +7,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 
 const links = [
   ["Servicios", "#servicios"],
+  ["Agenda online", "/agenda-online"],
   ["Trabajos", "#trabajos"],
   ["Proceso", "#proceso"],
   ["Contacto", "#contacto"],
@@ -90,7 +91,7 @@ export default function Nav({ navigate, goToSection, isHome }) {
           <ul className="hidden items-center gap-7 md:flex">
             {links.map(([label, href]) => (
               <li key={href}>
-                <a href={`/${href}`} onClick={(event) => handleNav(event, href)} className="nav-link">
+                <a href={href.startsWith("/") ? href : `/${href}`} onClick={(event) => handleNav(event, href)} className="nav-link">
                   {label}
                 </a>
               </li>
@@ -124,7 +125,7 @@ export default function Nav({ navigate, goToSection, isHome }) {
             <motion.ul className="wrap grid gap-3" initial="hidden" animate="shown" variants={{ shown: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } } }}>
               {links.map(([label, href]) => (
                 <motion.li key={href} variants={menuItem}>
-                  <a href={`/${href}`} onClick={(event) => handleNav(event, href)} className="site-menu-link">
+                  <a href={href.startsWith("/") ? href : `/${href}`} onClick={(event) => handleNav(event, href)} className="site-menu-link">
                     {label}
                   </a>
                 </motion.li>

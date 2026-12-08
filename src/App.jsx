@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { magneticButtons, revealOnScroll } from "./motionFx";
-import { SITE_HOST, SITE_URL } from "./site";
+import { AGENDA_DEMO_URL, AGENDA_PRICE, SITE_HOST, SITE_URL } from "./site";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Cases from "./components/Cases";
 import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
+import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
 import portfolioBlueIslandTablet from "./assets/portfolio-blue-island-tablet.webp";
@@ -67,6 +68,15 @@ import shotLuxNovedadesMobile from "./assets/pantallas/lux-novedades-mobile.webp
 import shotLuxProducto from "./assets/pantallas/lux-producto.webp";
 import shotLuxProductoTablet from "./assets/pantallas/lux-producto-tablet.webp";
 import shotLuxProductoMobile from "./assets/pantallas/lux-producto-mobile.webp";
+import shotHuellaPortada from "./assets/pantallas/huella-portada.webp";
+import shotHuellaPortadaTablet from "./assets/pantallas/huella-portada-tablet.webp";
+import shotHuellaPortadaMobile from "./assets/pantallas/huella-portada-mobile.webp";
+import shotHuellaServicios from "./assets/pantallas/huella-servicios.webp";
+import shotHuellaServiciosTablet from "./assets/pantallas/huella-servicios-tablet.webp";
+import shotHuellaServiciosMobile from "./assets/pantallas/huella-servicios-mobile.webp";
+import shotHuellaReservar from "./assets/pantallas/huella-reservar.webp";
+import shotHuellaReservarTablet from "./assets/pantallas/huella-reservar-tablet.webp";
+import shotHuellaReservarMobile from "./assets/pantallas/huella-reservar-mobile.webp";
 
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
@@ -77,6 +87,7 @@ const SHOW_LEGAL_NOTICE = false;
 const EMAIL = "hola@holaclarea.com";
 const PHONE = "+34 697 955 919";
 const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
+const AGENDA_WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quiero una demo de la agenda online con el nombre y los servicios de mi negocio.")}`;
 
 // The real n8n flow behind the chat on this site.
 const FLOW_IMAGE = "/img/flujo-n8n-chatbot.png";
@@ -124,30 +135,34 @@ const services = [
     promise: "Tus clientes reservan, confirman y reciben el recordatorio sin que nadie llame",
     items: [
       "Confirmación al instante al reservar",
-      "Recordatorio por WhatsApp 24 horas antes",
-      "Lista de espera para cubrir cancelaciones",
+      "Recordatorio por email 24 horas antes",
+      "Cambio o cancelación desde el email, sin llamarte",
       "Encuesta tras la cita y petición de reseña en Google",
+      "Recordatorio por WhatsApp, como extra opcional",
     ],
     timeline: "5 días",
     buildDays: [5, 5],
-    amount: 390,
-    price: "Desde 390 €",
+    amount: 250,
+    price: "250 € + 29 €/mes",
     offer: "Oferta de lanzamiento",
+    priceNote: AGENDA_PRICE,
+    landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
     cta: "Quiero la agenda",
     slug: "agenda-automatica",
     image: portfolioDogDreamsTablet,
     imageAlt: "Reserva de citas de la clínica veterinaria DogDreams",
     pageTitle: "Agenda automática",
-    pageLead: "Con recordatorios por WhatsApp 24 horas antes de cada cita.",
-    metaTitle: "Agenda automática con WhatsApp | Clarea",
+    pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
+    metaTitle: "Agenda automática con recordatorio por email | Clarea",
     metaDescription:
-      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por WhatsApp 24 horas antes. Para clínicas, centros de estética y veterinarias. Desde 390 €.",
+      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes. Lanzamiento: 250 € + 29 €/mes (sin IVA).",
     problem:
-      "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma, recuerda y ayuda a cubrir cancelaciones sin que nadie tenga que coger el teléfono.",
+      "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
     faqs: [
       ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la auditoría gratuita reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
-      ["¿Cómo llegan los recordatorios?", "Por WhatsApp, 24 horas antes de cada cita."],
-      ["¿Qué pasa si un cliente cancela?", "La lista de espera sirve para ofrecer ese hueco a otra persona y que no se quede vacío."],
+      ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita. El recordatorio por WhatsApp es un extra opcional."],
+      ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
+      ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra opcional con presupuesto aparte.`],
       ["¿Cuánto tarda en estar lista?", "Unos 5 días desde que cerramos la propuesta, con 30 días de soporte incluidos."],
     ],
   },
@@ -204,8 +219,9 @@ const lineup = [
   {
     group: "Lo que automatizo",
     rows: [
-      ["Agenda automática", "Reservas con confirmación al instante", "5 días", "desde 390 €"],
-      ["Recordatorios por WhatsApp", "Un aviso 24 horas antes de cada cita", "5 días", "en la agenda"],
+      ["Agenda automática", "Reservas con confirmación al instante", "5 días", "250 € + 29 €/mes (lanzamiento)"],
+      ["Recordatorio por email", "Un aviso 24 horas antes de cada cita", "5 días", "en la agenda"],
+      ["Recordatorios por WhatsApp", "El aviso de 24 horas, también por WhatsApp", "a medida", "extra opcional"],
       ["Formularios conectados", "Cada consulta, a tu correo o WhatsApp", "1–2 semanas", "desde 390 €"],
       ["Seguimiento de clientes", "Mensajes a quien no ha respondido", "1–2 semanas", "desde 390 €"],
       ["Respuestas automáticas", "La primera respuesta, a cualquier hora", "1–2 semanas", "desde 390 €"],
@@ -243,7 +259,7 @@ const serviceCatalog = [
         name: "Web con reservas",
         hook: "Que reserven sin llamarte",
         text: "Para clínicas, centros de estética, restaurantes, alojamientos o actividades. Tus clientes eligen día y hora, y la reserva queda confirmada al instante.",
-        includes: ["Calendario de reservas integrado en tu web", "Confirmación automática por WhatsApp o correo", "Recordatorio antes de cada cita", "Gestión de cancelaciones y huecos libres"],
+        includes: ["Calendario de reservas integrado en tu web", "Confirmación automática por email", "Recordatorio por email 24 horas antes de cada cita", "Gestión de cancelaciones y huecos libres"],
         time: "5 días",
         page: "/servicios/agenda-automatica",
       },
@@ -302,8 +318,8 @@ const serviceCatalog = [
       {
         name: "Agenda automática con recordatorios",
         hook: "Menos olvidos, más citas cumplidas",
-        text: "Reservas con confirmación al instante y un aviso por WhatsApp 24 horas antes. Si alguien cancela, el hueco se ofrece a la lista de espera.",
-        includes: ["Reserva online 24/7", "Recordatorio con opción de confirmar o cambiar", "Lista de espera automática", "Avisos a ti y a tu equipo"],
+        text: "Reservas con confirmación al instante y un recordatorio por email 24 horas antes. Si alguien cancela, el hueco queda libre para otro cliente. WhatsApp, como extra opcional.",
+        includes: ["Reserva online 24/7", "Recordatorio con opción de cambiar o cancelar", "Cambio o cancelación desde el email, sin llamarte", "Avisos a ti y a tu equipo"],
         time: "5 días",
         page: "/servicios/agenda-automatica",
       },
@@ -404,14 +420,14 @@ const servicesSchema = {
 };
 
 const homeFaqs = [
-  ["¿Cuánto cuesta?", "La web empieza en 500 €; la agenda automática y la automatización a medida, en 390 €, con precios de lanzamiento. Tras la auditoría gratuita te envío un presupuesto cerrado en 48 horas."],
+  ["¿Cuánto cuesta?", `La web empieza en 500 € y la automatización a medida, en 390 €. La agenda automática: ${AGENDA_PRICE.charAt(0).toLowerCase()}${AGENDA_PRICE.slice(1)} Tras la auditoría gratuita te envío un presupuesto cerrado en 48 horas.`],
   ["¿Cuánto tarda?", "Una web, unos 3 días; la agenda automática, 5 días; una automatización a medida, 1 o 2 semanas."],
   ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes seguir con el mantenimiento mensual desde 49 € al mes o continuar por tu cuenta con la documentación."],
   ["¿Tengo que cambiar mis herramientas?", "No necesariamente. Primero reviso lo que ya usas y conecto el sistema con WhatsApp, correo, formularios, hojas de cálculo o CRM cuando sea posible."],
   ["¿Puedo empezar con algo pequeño?", "Sí. La mejor entrada suele ser una agenda, un formulario conectado o un seguimiento automático que resuelva una tarea muy concreta."],
   ["¿Podré actualizar la web yo?", "Sí. Te enseño a cambiar textos, fotos y precios para que no dependas de nadie en el día a día."],
   ["¿También haces tiendas online?", "Sí: catálogo, carrito, pasarela de pago y envíos. El precio depende del número de productos y de la pasarela, así que te envío un presupuesto cerrado en 48 horas."],
-  ["¿Cómo llegan los recordatorios?", "Por WhatsApp, 24 horas antes de cada cita, y la lista de espera ofrece los huecos que se cancelan."],
+  ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita, y el cliente puede cambiarla o cancelarla desde el mismo email. El recordatorio por WhatsApp es un extra opcional."],
 ];
 
 const portfolioProjects = [
@@ -437,6 +453,27 @@ const portfolioProjects = [
     ],
     name: "DE LUX",
     webType: "Tienda online",
+  },
+  {
+    // Demo project: no testimonials or figures, and it says so in the title.
+    title: "Huella Norte — agenda online con recordatorios (proyecto de demostración)",
+    problem: "Una peluquería canina y clínica veterinaria necesita que sus clientes reserven solos, sin dar cada cita por WhatsApp.",
+    category: "Peluquería canina y veterinaria",
+    url: AGENDA_DEMO_URL,
+    urlLabel: "Probar la demo",
+    summary: "Proyecto de demostración: el cliente elige servicio, profesional, día y hora, y la cita queda confirmada al momento, con recordatorio por email.",
+    tags: ["Reserva de servicio, profesional, día y hora", "Solo se muestran las horas libres", "Confirmación y recordatorio por email", "Cambio o cancelación desde el email"],
+    result: "Elige un servicio y reserva una cita de prueba.",
+    image: shotHuellaPortada,
+    tablet: shotHuellaPortadaTablet,
+    mobile: shotHuellaPortadaMobile,
+    screens: [
+      [shotHuellaPortada, "Portada", shotHuellaPortadaTablet, shotHuellaPortadaMobile],
+      [shotHuellaServicios, "Lo que hacemos", shotHuellaServiciosTablet, shotHuellaServiciosMobile],
+      [shotHuellaReservar, "Pide cita", shotHuellaReservarTablet, shotHuellaReservarMobile],
+    ],
+    name: "Huella Norte",
+    webType: "Agenda online (demo)",
   },
   {
     title: "Reservas de barco que no se pierden entre mensajes",
@@ -537,9 +574,16 @@ export const SITE_PAGES = [
     route: "/",
     title: "Webs y automatizaciones en Barcelona | Clarea",
     description:
-      "Webs que captan clientes, agendas automáticas con recordatorios por WhatsApp y automatización de procesos para negocios. Auditoría gratuita de 30 minutos. Desde 390 €.",
+      "Webs que captan clientes, agendas automáticas con recordatorios por email y automatización de procesos para negocios. Auditoría gratuita de 30 minutos.",
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription })),
+  {
+    route: "/agenda-online",
+    // Without "| Clarea": the brand would push the title past 60 characters.
+    title: "Agenda online para peluquerías caninas y veterinarias",
+    description:
+      "Agenda online para peluquerías caninas y veterinarias: reservas 24 h, recordatorio por email y tu Google Calendar al día. Lanzamiento: 250 € + 29 €/mes.",
+  },
   {
     route: "/portfolio",
     title: "Portfolio de webs y tiendas online | Clarea",
@@ -639,6 +683,10 @@ function App({ initialRoute }) {
       <main id="contenido">
         {route === "/portfolio" ? (
           <PortfolioPage onChooseService={chooseService} />
+        ) : route === "/agenda-online" ? (
+          <AgendaOnline navigate={navigate} onChooseService={chooseService} whatsappUrl={AGENDA_WHATSAPP_URL}>
+            <Faq items={agendaFaqs} id="preguntas-agenda" />
+          </AgendaOnline>
         ) : route === "/privacidad" ? (
           <LegalPage title="Política de privacidad" intro="Cómo trato los datos que me envías a través de esta web, de forma clara y en pocas líneas." sections={privacySections} />
         ) : route === "/cookies" ? (
@@ -1174,6 +1222,25 @@ function ServicePage({ service, navigate, onChooseService }) {
         >
           {service.cta} · {service.price.toLowerCase()} <span className="arrow" aria-hidden="true">→</span>
         </a>
+        {service.priceNote && (
+          <p data-reveal style={{ "--d": 2 }} className="t-small muted mt-4 max-w-[52ch]">
+            {service.priceNote}
+          </p>
+        )}
+        {service.landing && (
+          <p data-reveal style={{ "--d": 2 }} className="mt-6">
+            <a
+              href={service.landing[0]}
+              onClick={(event) => {
+                event.preventDefault();
+                navigate(service.landing[0]);
+              }}
+              className="link"
+            >
+              {service.landing[1]} <span className="arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
+        )}
         <div className="grid12 mt-16 gap-y-10">
           <p data-reveal style={{ "--d": 2 }} className="col-span-12 max-w-[60ch] lg:col-span-5">
             {service.problem}
@@ -1226,7 +1293,7 @@ function PortfolioPage({ onChooseService }) {
           Webs hechas
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[38ch]">
-          Cinco proyectos reales. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
+          Cinco proyectos reales y una demo. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
         </p>
         <a
           href="/#contacto"

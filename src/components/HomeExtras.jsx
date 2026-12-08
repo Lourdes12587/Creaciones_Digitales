@@ -17,7 +17,7 @@ const summaries = [
     block: "automatizaciones",
     title: "Automatizaciones",
     text: "Conecto las herramientas que ya usas para que las tareas repetitivas se hagan solas y no se te escape ningún cliente.",
-    items: ["Agenda con recordatorios por WhatsApp", "Seguimiento de clientes", "Presupuestos automáticos", "Agente de IA en WhatsApp"],
+    items: ["Agenda con recordatorios por email", "Seguimiento de clientes", "Presupuestos automáticos", "Agente de IA en WhatsApp"],
     cta: "Ver qué puedo automatizar",
     href: "/servicios/automatizacion-a-medida",
   },

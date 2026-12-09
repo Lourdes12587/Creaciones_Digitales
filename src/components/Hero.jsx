@@ -94,7 +94,8 @@ export default function Hero({ navigate, goToSection }) {
               ))}
             </span>
           </p>
-          <h1 id="hero-h1" className="hero-h1">
+          {/* The H1 stays for screen readers and search engines; it is not shown. */}
+          <h1 id="hero-h1" className="sr-only">
             Agendas online, webs y automatizaciones para negocios de Barcelona
           </h1>
         </motion.div>

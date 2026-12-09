@@ -422,17 +422,6 @@
 
 /* Sized so that "Tu negocio," (about 6.1 em wide in Syne) always ends before the first vertical line at 60 %,
    leaving room for the letters to move away from the pointer. */
-/* The H1 under the slogan: lead size, so the slogan stays the big visual line. */
-.hero-h1 {
-  max-width: 30ch;
-  margin-top: 24px;
-  font-family: var(--font-body);
-  font-size: var(--step-lead);
-  font-weight: 500;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
 .hero-slogan {
   display: block;
   font-size: clamp(3rem, min(9.5vw, calc((60vw - var(--edge) - 56px) / 6.3)), 9.5rem);

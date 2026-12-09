@@ -144,7 +144,6 @@ const services = [
     title: "Agenda automática",
     short: "Agenda",
     audience: "Clínicas, centros de estética, veterinarias y otros negocios con cita previa",
-    promise: "Tus clientes reservan, confirman y reciben el recordatorio sin que nadie llame",
     items: [
       "Confirmación al instante al reservar",
       "Recordatorio por email 24 horas antes",
@@ -169,8 +168,10 @@ const services = [
     metaTitle: "Agenda online con recordatorios para negocios en Barcelona | Clarea",
     metaDescription:
       "Agenda online para negocios con cita en Barcelona: reservas 24 h, recordatorio por email y cambios sin llamar. Pide una demo con el nombre de tu negocio.",
+    // Subtitle under the H1, then the opening paragraph (no promise line: it repeated the page's message).
+    pageLead: "Tus clientes reservan solos, a cualquier hora, y reciben un recordatorio antes de cada cita.",
     problem:
-      "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
+      "Cada cita olvidada es un hueco que no cobras, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda online confirma y recuerda cada cita por ti, y el cliente la cambia o la cancela desde el email, sin llamarte.",
     faqs: [
       ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la auditoría gratuita reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
       ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita. El recordatorio por WhatsApp es un extra opcional."],
@@ -1232,12 +1233,14 @@ function ServicePage({ service, navigate, onChooseService }) {
           </p>
         )}
         <div className="grid12 mt-16 gap-y-10">
-          <p data-reveal style={{ "--d": 2 }} className="col-span-12 max-w-[60ch] lg:col-span-5">
+          <p data-reveal style={{ "--d": 2 }} className={`col-span-12 max-w-[60ch] ${service.promise ? "lg:col-span-5" : "lg:col-span-7"}`}>
             {service.problem}
           </p>
-          <p data-reveal style={{ "--d": 3 }} className="t-lead col-span-12 max-w-[28ch] font-medium lg:col-span-5 lg:col-start-8">
-            {service.promise}.
-          </p>
+          {service.promise && (
+            <p data-reveal style={{ "--d": 3 }} className="t-lead col-span-12 max-w-[28ch] font-medium lg:col-span-5 lg:col-start-8">
+              {service.promise}.
+            </p>
+          )}
         </div>
       </section>
 

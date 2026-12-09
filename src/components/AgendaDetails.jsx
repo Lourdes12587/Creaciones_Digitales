@@ -24,15 +24,22 @@ export default function AgendaDetails({ navigate, maintenance }) {
     <>
       <section aria-labelledby="agenda-que-es" className="section wrap">
         <h2 id="agenda-que-es" data-reveal className="t-head max-w-[20ch]">
-          Qué es la agenda online
+          ¿Qué es la agenda online?
         </h2>
         <div className="grid12 mt-10 gap-y-6">
           <p data-reveal style={{ "--d": 1 }} className="t-lead col-span-12 max-w-[44ch] lg:col-span-6">
-            Tus clientes reservan solos y reciben recordatorios automáticos. Tú dejas de dar citas por WhatsApp.
+            Es tu propia web de reservas, con tu nombre, tu logo, tus colores, tus servicios y tus precios. Tus clientes reservan desde el móvil, también de noche o en domingo, y tú dejas de dar citas por WhatsApp.
           </p>
-          <p data-reveal style={{ "--d": 2 }} className="col-span-12 max-w-[56ch] lg:col-span-5 lg:col-start-8">
-            Es tu web de reservas, con tu nombre, logo, colores, servicios y precios. Tus clientes eligen servicio, profesional y hora desde el móvil, también de noche o en domingo. Reciben la confirmación al instante por email y un recordatorio 24 horas antes, y pueden cambiar o cancelar la cita desde el email, sin llamarte. Cada cita aparece sola en tu Google Calendar, y no pagas comisiones por reserva.
-          </p>
+          <div data-reveal style={{ "--d": 2 }} className="col-span-12 max-w-[56ch] lg:col-span-5 lg:col-start-8">
+            <ul className="catalog-includes">
+              <li>Eligen servicio, profesional y hora.</li>
+              <li>Reciben la confirmación al instante por email y un recordatorio 24 horas antes.</li>
+              <li>Cambian o cancelan la cita desde el email, sin llamarte.</li>
+              <li>Cada cita aparece sola en tu Google Calendar.</li>
+              <li>No pagas comisiones por reserva.</li>
+            </ul>
+            <p className="mt-6">Tú te dedicas a tus clientes; la agenda se ocupa del resto.</p>
+          </div>
         </div>
       </section>
 

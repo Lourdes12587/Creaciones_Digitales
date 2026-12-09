@@ -8,5 +8,6 @@ export const SITE_HOST = new URL(SITE_URL).host.replace(/^www\./, "");
 
 // Online booking for dog groomers and vets: price and live demo, shared by the service page,
 // the /agenda-online landing page, the FAQs and the structured data.
-export const AGENDA_PRICE = "Lanzamiento: 250 € + 29 €/mes (sin IVA) para los 3 primeros negocios. Después, desde 390 € + 49 €/mes.";
+// The only price shown on the site.
+export const AGENDA_PRICE = "Precio de lanzamiento para los 3 primeros negocios: 250 € + 29 €/mes (+ IVA).";
 export const AGENDA_DEMO_URL = "https://demo.holaclarea.com";

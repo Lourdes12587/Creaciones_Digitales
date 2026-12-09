@@ -1,3 +1,4 @@
+import { AGENDA_PRICE } from "../site";
 // Home additions: the three service cards at the top of the services section, and three blocks recovered from
 // the page before the redesign (commit 8c9669f): sectors, reasons and the weekly-task call to action.
 // Texts are kept word for word; only the styles follow the current design.
@@ -9,7 +10,7 @@ const summaries = [
     title: "Agenda online",
     text: "Tus clientes reservan solos y reciben recordatorios automáticos.",
     items: ["Reservas 24 h", "Recordatorio por email 24 h antes", "Cambiar o cancelar sin llamar", "Sin comisiones por reserva"],
-    price: "Lanzamiento para los 3 primeros negocios: 250 € + 29 €/mes (+ IVA).",
+    price: AGENDA_PRICE,
     maintenance: "Mantenimiento incluido en la cuota",
     cta: "Quiero mi agenda",
     href: "/servicios/agenda-automatica",

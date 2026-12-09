@@ -80,6 +80,23 @@ const AGENDA_WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, "")}?text=${en
 // The real n8n flow behind the chat on this site.
 const FLOW_IMAGE = "/img/flujo-n8n-chatbot.png";
 
+// Free call link, for the "¿Cuánto cuesta?" answers.
+const CALL_URL = "https://calendar.app.google/fZMY6UWmZ28qPEQa9";
+
+// Under the "Pide tu presupuesto" buttons.
+const QUOTE_NOTE = "Presupuesto cerrado en 48 h, sin compromiso.";
+
+// "¿Cuánto cuesta?" on the home page, Diseño web and Automatizaciones: no figures.
+const COST_ANSWER = (
+  <>
+    Depende de lo que necesites. Te preparo un presupuesto cerrado en 48 horas, sin compromiso. Si quieres una cifra orientativa ya, pregúntale al asistente de la web o{" "}
+    <a href={CALL_URL} target="_blank" rel="noopener noreferrer" className="link">
+      reserva la llamada gratuita<span className="sr-only"> (se abre en una pestaña nueva)</span>
+    </a>
+    .
+  </>
+);
+
 const services = [
   {
     id: "web-profesional",
@@ -95,24 +112,23 @@ const services = [
     ],
     timeline: "3 días",
     buildDays: [3, 3],
-    amount: 500,
-    price: "Desde 500 €",
-    offer: "Oferta de lanzamiento",
-    cta: "Quiero mi web",
+    cta: "Pide tu presupuesto",
+    ctaNote: QUOTE_NOTE,
     slug: "desarrollo-web-ecommerce",
     image: portfolioBlueIsland,
     imageAlt: "Web de Blue Island Boats, hecha por Clarea",
     pageTitle: "Desarrollo web",
     metaTitle: "Desarrollo web y tiendas online | Clarea",
     metaDescription:
-      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs desde 500 €, en 3 días.",
+      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs en 3 días.",
     problem:
       "Si tu negocio vive solo en Instagram o en el boca a boca, cada persona que te busca en Google acaba en la web de otro. Una página clara, rápida y conectada a tu WhatsApp convierte esas búsquedas en consultas.",
     faqs: [
       ["¿Qué necesito tener preparado?", "Tu logo, una idea de lo que quieres contar y fotos si las tienes. El diseño y los textos están incluidos: los adaptamos juntos."],
       ["¿Podré actualizarla yo?", "Sí. Te enseño a cambiar textos, fotos y precios para que no dependas de nadie en el día a día."],
       ["¿También haces tiendas online?", "Sí: catálogo, carrito, pasarela de pago y envíos. El precio depende del número de productos y de la pasarela, así que te envío un presupuesto cerrado en 48 horas."],
-      ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes contratar el mantenimiento mensual desde 49 € al mes."],
+      ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
+      ["¿Cuánto cuesta?", COST_ANSWER],
     ],
   },
   {
@@ -130,9 +146,6 @@ const services = [
     ],
     timeline: "5 días",
     buildDays: [5, 5],
-    amount: 250,
-    price: "250 € + 29 €/mes",
-    offer: "Oferta de lanzamiento",
     priceNote: AGENDA_PRICE,
     landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
     cta: "Quiero la agenda",
@@ -143,7 +156,7 @@ const services = [
     pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
     metaTitle: "Agenda automática con recordatorio por email | Clarea",
     metaDescription:
-      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes. Lanzamiento: 250 € + 29 €/mes (sin IVA).",
+      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes.",
     problem:
       "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
     faqs: [
@@ -168,10 +181,8 @@ const services = [
     ],
     timeline: "1 o 2 semanas",
     buildDays: [5, 10],
-    amount: 390,
-    price: "Desde 390 €",
-    offer: "Oferta de lanzamiento",
-    cta: "Quiero automatizar",
+    cta: "Pide tu presupuesto",
+    ctaNote: QUOTE_NOTE,
     slug: "automatizacion-a-medida",
     image: FLOW_IMAGE,
     imageAlt: "Flujo de n8n del chat de esta web: mensaje recibido, agente de IA, memoria y hoja de preguntas frecuentes",
@@ -179,12 +190,14 @@ const services = [
     pageLead: "Flujos con n8n que conectan correo, hojas de cálculo, CRM y WhatsApp.",
     metaTitle: "Automatización de procesos con n8n | Clarea",
     metaDescription:
-      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte. Desde 390 €.",
+      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte.",
     problem:
       "Copiar datos de un sitio a otro, mandar los mismos correos o pasar pedidos a una hoja de cálculo se come horas cada semana. Una automatización hace ese trabajo sola, sin errores y a cualquier hora.",
     faqs: [
       ["¿Por dónde empezamos?", "Por la tarea que más horas os quita. En la auditoría gratuita de 30 minutos detectamos las tres que más compensa automatizar."],
-      ["¿Qué pasa si algo deja de funcionar?", "Entrego cada flujo probado y documentado, con 30 días de soporte. Después puedes contratar el mantenimiento mensual desde 49 € al mes."],
+      ["¿Qué pasa si algo deja de funcionar?", "Entrego cada flujo probado y documentado, con 30 días de soporte. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
+      ["¿Cuánto cuesta?", COST_ANSWER],
+      ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
     ],
   },
 ];
@@ -382,9 +395,9 @@ const servicesSchema = {
 };
 
 const homeFaqs = [
-  ["¿Cuánto cuesta?", `La web empieza en 500 € y la automatización a medida, en 390 €. La agenda automática: ${AGENDA_PRICE.charAt(0).toLowerCase()}${AGENDA_PRICE.slice(1)} Tras la auditoría gratuita te envío un presupuesto cerrado en 48 horas.`],
+  ["¿Cuánto cuesta?", COST_ANSWER],
   ["¿Cuánto tarda?", "Una web, unos 3 días; la agenda automática, 5 días; una automatización a medida, 1 o 2 semanas."],
-  ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes seguir con el mantenimiento mensual desde 49 € al mes o continuar por tu cuenta con la documentación."],
+  ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
   ["¿Tengo que cambiar mis herramientas?", "No necesariamente. Primero reviso lo que ya usas y conecto el sistema con WhatsApp, correo, formularios, hojas de cálculo o CRM cuando sea posible."],
   ["¿Puedo empezar con algo pequeño?", "Sí. La mejor entrada suele ser una agenda, un formulario conectado o un seguimiento automático que resuelva una tarea muy concreta."],
   ["¿Podré actualizar la web yo?", "Sí. Te enseño a cambiar textos, fotos y precios para que no dependas de nadie en el día a día."],
@@ -525,7 +538,7 @@ export const SITE_PAGES = [
     // Without "| Clarea": the brand would push the title past 60 characters.
     title: "Agenda online para peluquerías caninas y veterinarias",
     description:
-      "Agenda online para peluquerías caninas y veterinarias: reservas 24 h, recordatorio por email y tu Google Calendar al día. Lanzamiento: 250 € + 29 €/mes.",
+      "Agenda online para peluquerías caninas y veterinarias: reservas 24 h, recordatorio por email y tu Google Calendar al día.",
   },
   {
     route: "/portfolio",
@@ -1137,11 +1150,11 @@ function ServicePage({ service, navigate, onChooseService }) {
           }}
           className="btn btn-accent mt-8"
         >
-          {service.cta} · {service.price.toLowerCase()} <span className="arrow" aria-hidden="true">→</span>
+          {service.cta} <span className="arrow" aria-hidden="true">→</span>
         </a>
-        {service.priceNote && (
+        {(service.priceNote || service.ctaNote) && (
           <p data-reveal style={{ "--d": 2 }} className="t-small muted mt-4 max-w-[52ch]">
-            {service.priceNote}
+            {service.priceNote || service.ctaNote}
           </p>
         )}
         {service.landing && (
@@ -1189,7 +1202,7 @@ function ServicePage({ service, navigate, onChooseService }) {
               >
                 <span className="t-head">{other.title}</span>
                 <span className="t-lead">
-                  {other.price} · {other.timeline}
+                  {other.timeline}
                 </span>
               </a>
             </li>

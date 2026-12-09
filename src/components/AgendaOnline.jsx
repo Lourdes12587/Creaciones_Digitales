@@ -51,27 +51,6 @@ const schema = {
   audience: { "@type": "BusinessAudience", name: "Peluquerías caninas y clínicas veterinarias pequeñas (1 a 6 profesionales)" },
   areaServed: { "@type": "Country", name: "España" },
   provider: { "@type": "ProfessionalService", name: "Clarea", url: `${SITE_URL}/` },
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Precio de lanzamiento para los 3 primeros negocios",
-      priceCurrency: "EUR",
-      price: 250,
-      priceSpecification: [
-        { "@type": "UnitPriceSpecification", name: "Puesta en marcha", price: 250, priceCurrency: "EUR", valueAddedTaxIncluded: false },
-        { "@type": "UnitPriceSpecification", name: "Cuota mensual", price: 29, priceCurrency: "EUR", unitText: "MONTH", valueAddedTaxIncluded: false },
-      ],
-    },
-    {
-      "@type": "Offer",
-      name: "Precio general",
-      priceCurrency: "EUR",
-      priceSpecification: [
-        { "@type": "PriceSpecification", name: "Puesta en marcha", minPrice: 390, priceCurrency: "EUR", valueAddedTaxIncluded: false },
-        { "@type": "UnitPriceSpecification", name: "Cuota mensual", minPrice: 49, priceCurrency: "EUR", unitText: "MONTH", valueAddedTaxIncluded: false },
-      ],
-    },
-  ],
 };
 
 export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, children }) {

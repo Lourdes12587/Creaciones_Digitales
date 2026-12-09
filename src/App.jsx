@@ -437,6 +437,9 @@ const portfolioProjects = [
     ],
     name: "DE LUX",
     webType: "Tienda online",
+    // Visible label: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
+    testPayments: true,
   },
   {
     // Demo project: no testimonials or figures, and it says so in the title.
@@ -458,6 +461,7 @@ const portfolioProjects = [
     ],
     name: "Huella Norte",
     webType: "Agenda online (demo)",
+    label: "Proyecto de demostración",
   },
   {
     title: "Reservas de barco que no se pierden entre mensajes",
@@ -484,6 +488,7 @@ const portfolioProjects = [
     ],
     name: "Blue Island Boats",
     webType: "Web de reservas",
+    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
   {
     title: "Carta digital con pedido online para restaurantes",
@@ -504,6 +509,7 @@ const portfolioProjects = [
     ],
     name: "Zappi",
     webType: "Carta con pedidos",
+    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
   {
     title: "Web de noticias a medida, rápida y fácil de ampliar",
@@ -527,6 +533,7 @@ const portfolioProjects = [
     ],
     name: "You Eyes",
     webType: "Medio digital",
+    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
 ];
 
@@ -1234,7 +1241,7 @@ function PortfolioPage({ onChooseService }) {
           Webs hechas
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[38ch]">
-          Cuatro proyectos reales y una demo. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
+          Proyectos que puedes abrir y probar: reserva, pide presupuesto o llega hasta el final de un pedido.
         </p>
         <a
           href="/#contacto"
@@ -1258,9 +1265,17 @@ function PortfolioPage({ onChooseService }) {
               <h2 id={`proyecto-${index}`} data-reveal className="t-lead font-medium">
                 {project.name}
               </h2>
-              <p data-reveal style={{ "--d": 1 }} className="t-small muted mt-3">
+              <p data-reveal style={{ "--d": 1 }} className="eyebrow mt-3 mb-0">
+                {project.label}
+              </p>
+              <p data-reveal style={{ "--d": 1 }} className="t-small muted mt-2">
                 {project.category} · {project.webType}
               </p>
+              {project.testPayments && (
+                <p data-reveal style={{ "--d": 1 }} className="t-small mt-2 font-semibold">
+                  Pagos en modo de prueba
+                </p>
+              )}
             </div>
             <div className="col-span-12 lg:col-span-6 lg:col-start-7">
               <p data-reveal className="t-lead font-medium">

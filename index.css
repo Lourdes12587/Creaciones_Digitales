@@ -1988,16 +1988,21 @@
   margin-top: 40px;
 }
 
-/* ---------- Home: two summary cards above the services tabs ---------- */
+/* ---------- Home: the three service cards ---------- */
 .summary-grid {
   display: grid;
   gap: 24px;
   margin-bottom: clamp(56px, 8vw, 96px);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 1200px) {
   .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three columns: a smaller title so "Automatizaciones" fits the card. */
+  .summary-grid .summary-title {
+    font-size: clamp(1.5rem, 0.9rem + 1vw, 2.1rem);
   }
 }
 
@@ -2005,20 +2010,17 @@
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vw, 40px);
-  border: var(--line) solid;
+  border: var(--line) solid var(--color-line-dark);
+  background: var(--color-surface-dark);
+  color: var(--color-card);
   box-shadow: 4px 4px 0 var(--color-accent);
 }
 
-.summary-web {
+/* The agenda, the featured service, keeps the pink card. */
+.summary-agenda {
   border-color: #000;
   background: var(--color-primary);
   color: #000;
-}
-
-.summary-auto {
-  border-color: var(--color-line-dark);
-  background: var(--color-surface-dark);
-  color: var(--color-card);
 }
 
 .summary-title {
@@ -2032,41 +2034,6 @@
   color: var(--color-accent);
 }
 
-/* The card picks which detailed cards are shown below: the chosen one lifts, the other stays flat. */
-.summary-card {
-  cursor: pointer;
-  transition: box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out);
-}
-
-.summary-card:not(.is-active) {
-  box-shadow: none;
-}
-
-.summary-card:not(.is-active):hover {
-  translate: -2px -2px;
-  box-shadow: 4px 4px 0 var(--color-accent);
-}
-
-.summary-card.is-active {
-  translate: -4px -4px;
-  box-shadow: 8px 8px 0 var(--color-accent);
-}
-
-/* display: grid on .catalog-grid would otherwise override the hidden attribute. */
-.catalog-grid[hidden] {
-  display: none;
-}
-
-.summary-toggle {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
 .summary-text {
   margin-top: 16px;
   line-height: 1.6;
@@ -2074,21 +2041,33 @@
 
 .summary-card .catalog-includes {
   margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.summary-price {
+  margin-bottom: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.summary-maintenance {
   margin-bottom: 32px;
+  font-size: 0.875rem;
+  opacity: 0.85;
 }
 
 .summary-card .summary-btn {
   align-self: flex-start;
   margin-top: auto;
-  border-color: #000;
 }
 
-.summary-web .summary-btn {
+.summary-agenda .summary-btn {
+  border-color: #000;
   background: #000;
   color: #fff;
 }
 
-.summary-web .summary-btn:hover {
+.summary-agenda .summary-btn:hover {
   background: #fff;
   color: #000;
 }

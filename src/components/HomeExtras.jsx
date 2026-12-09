@@ -1,23 +1,34 @@
-// Home additions: two summary cards at the top of the services section, and three blocks recovered from
+// Home additions: the three service cards at the top of the services section, and three blocks recovered from
 // the page before the redesign (commit 8c9669f): sectors, reasons and the weekly-task call to action.
 // Texts are kept word for word; only the styles follow the current design.
 
+// The three services of the home page, in this order. Only the agenda shows a price (its launch offer).
 const summaries = [
   {
+    id: "agenda",
+    title: "Agenda online",
+    text: "Tus clientes reservan solos y reciben recordatorios automáticos.",
+    items: ["Reservas 24 h", "Recordatorio por email 24 h antes", "Cambiar o cancelar sin llamar", "Sin comisiones por reserva"],
+    price: "Lanzamiento para los 3 primeros negocios: 250 € + 29 €/mes (+ IVA).",
+    maintenance: "Mantenimiento incluido en la cuota",
+    cta: "Quiero mi agenda",
+    href: "/servicios/agenda-automatica",
+  },
+  {
     id: "web",
-    block: "web",
-    title: "Desarrollo web",
-    text: "Webs a medida, rápidas y fáciles de usar, pensadas para que tus clientes te escriban, reserven o compren. Sin plantillas genéricas: cada web se hace para tu negocio.",
-    items: ["Webs corporativas y landing pages", "Webs con reservas online", "Tiendas online", "Lista para aparecer en Google"],
+    title: "Diseño web",
+    text: "Webs que explican bien lo que haces y hacen que te escriban.",
+    items: ["Web de negocio y landing page", "Web con reservas", "Tienda online", "Rediseño"],
+    maintenance: "Con mantenimiento mensual opcional",
     cta: "Ver cómo hago tu web",
     href: "/servicios/desarrollo-web-ecommerce",
   },
   {
     id: "auto",
-    block: "automatizaciones",
     title: "Automatizaciones",
-    text: "Conecto las herramientas que ya usas para que las tareas repetitivas se hagan solas y no se te escape ningún cliente.",
-    items: ["Agenda con recordatorios por email", "Seguimiento de clientes", "Presupuestos automáticos", "Agente de IA en WhatsApp"],
+    text: "Las tareas que repites cada semana, hechas solas.",
+    items: ["Seguimiento de clientes", "Presupuestos automáticos", "Reseñas en Google", "Agente de IA en WhatsApp"],
+    maintenance: "Con mantenimiento mensual opcional",
     cta: "Ver qué puedo automatizar",
     href: "/servicios/automatizacion-a-medida",
   },
@@ -43,32 +54,21 @@ const reasons = [
   ["30 días de soporte incluidos", "y documentación para que no dependas de mí."],
 ];
 
-// Clicking a card (anywhere but its button, which opens the service page) shows that category's
-// detailed cards below. The title is the real button, for keyboard and screen reader users.
-export function ServiceSummary({ navigate, activeId, onSelect }) {
+// One card per service: title (H3), one line, the points, the maintenance line and a button to its page.
+export function ServiceSummary({ navigate }) {
   return (
     <ul className="summary-grid">
       {summaries.map((card, index) => (
-        <li
-          key={card.id}
-          data-reveal
-          style={{ "--d": index }}
-          onClick={(event) => {
-            if (!event.target.closest("a")) onSelect(card.block);
-          }}
-          className={`summary-card summary-${card.id}${card.block === activeId ? " is-active" : ""}`}
-        >
-          <h3 className="summary-title">
-            <button type="button" aria-expanded={card.block === activeId} aria-controls={`servicios-${card.block}`} className="summary-toggle">
-              {card.title}
-            </button>
-          </h3>
+        <li key={card.id} data-reveal style={{ "--d": index }} className={`summary-card summary-${card.id}`}>
+          <h3 className="summary-title">{card.title}</h3>
           <p className="summary-text">{card.text}</p>
           <ul className="catalog-includes">
             {card.items.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {card.price && <p className="summary-price">{card.price}</p>}
+          <p className="summary-maintenance">{card.maintenance}</p>
           <a
             href={card.href}
             onClick={(event) => {

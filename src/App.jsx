@@ -652,8 +652,7 @@ function App({ initialRoute }) {
             <Hero navigate={navigate} goToSection={goToSection} />
             <Services
               schema={servicesSchema}
-              catalog={serviceCatalog}
-              summary={({ activeId, onSelect }) => <ServiceSummary navigate={navigate} activeId={activeId} onSelect={onSelect} />}
+              summary={<ServiceSummary navigate={navigate} />}
             >
               <SectorsAndReasons />
             </Services>
@@ -978,13 +977,10 @@ function Contact({ selectedService, onServiceChange, navigate }) {
             Servicio <span className="muted font-normal">(opcional)</span>
             <select name="servicio" value={selectedService} onChange={(event) => onServiceChange(event.target.value)} className="field cursor-pointer">
               <option value="">Elige un servicio</option>
-              <option value="web-profesional">Desarrollo web</option>
-              <option value="agenda-automatica">Agenda automática</option>
-              <option value="automatizaciones">Automatización a medida</option>
-              <option value="app-web">Aplicación a medida</option>
-              <option value="mantenimiento">Mantenimiento mensual</option>
-              <option value="agente-ia">Agente de IA</option>
-              <option value="otro">Otro / no estoy seguro</option>
+              <option value="agenda-automatica">Agenda online</option>
+              <option value="web-profesional">Diseño web</option>
+              <option value="automatizaciones">Automatizaciones</option>
+              <option value="no-lo-se">No lo sé todavía</option>
             </select>
           </label>
           <label className={`${labelClass} sm:col-span-2`}>
@@ -1440,10 +1436,9 @@ function Footer({ navigate, goToSection }) {
     {
       title: "Servicios",
       links: [
-        ["Desarrollo web", "/servicios/desarrollo-web-ecommerce"],
-        ["Agenda automática", "/servicios/agenda-automatica"],
+        ["Agenda online", "/servicios/agenda-automatica"],
+        ["Diseño web", "/servicios/desarrollo-web-ecommerce"],
         ["Automatizaciones", "/servicios/automatizacion-a-medida"],
-        ["Mantenimiento", "#servicios"],
       ],
     },
     {

@@ -20,7 +20,7 @@ const menuItem = {
 
 // Header at the top of the page. It does not follow the scroll: it scrolls away with the page.
 // Over the home photo it is transparent with white text.
-export default function Nav({ navigate, goToSection, isHome }) {
+export default function Nav({ navigate, goToSection, isHome, dark }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -68,7 +68,7 @@ export default function Nav({ navigate, goToSection, isHome }) {
     else goToSection(href);
   }
 
-  const light = isHome || solid || menuOpen;
+  const light = isHome || dark || solid || menuOpen;
 
   return (
     // data-menu turns the blur off while the menu is open: a backdrop-filter would trap the full-screen menu inside the bar.

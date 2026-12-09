@@ -2252,18 +2252,55 @@
   margin-top: 0;
 }
 
-.agenda-missing {
-  display: grid;
-  gap: 8px;
-}
-
-.agenda-missing li::before {
-  content: "— ";
-  color: var(--color-primary);
-}
-
 .agenda-final-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+/* ---------- Dark pages (/agenda-online, web and automation services): no white ground ---------- */
+.dark-page {
+  --bg: var(--color-night);
+  --ink: var(--color-card);
+  --muted: var(--color-text-soft);
+  --surface: var(--color-surface-dark);
+  background: var(--color-night);
+  color: var(--color-card);
+}
+
+.dark-page :focus-visible {
+  outline-color: var(--color-border);
+}
+
+.dark-page .link:hover {
+  color: var(--color-primary);
+}
+
+.dark-page .agenda-step {
+  background: var(--color-surface-dark);
+  border-color: var(--color-line-dark);
+  border-top-color: var(--color-primary);
+}
+
+/* The secondary button keeps a visible edge on black. */
+.dark-page .btn {
+  border-color: var(--color-card);
+}
+
+.dark-page .btn:hover {
+  background: var(--color-card);
+  color: var(--color-night);
+}
+
+/* The pink price box keeps black text and a black button. */
+.dark-page .on-accent .btn {
+  background: var(--color-night);
+  color: var(--color-card);
+  border-color: var(--color-night);
+}
+
+/* Long words ("automatizaciones") hyphenate instead of running into the questions column. */
+.faq-title {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }

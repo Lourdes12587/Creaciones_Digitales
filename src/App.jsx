@@ -17,9 +17,6 @@ import portfolioBlueIslandMobile from "./assets/portfolio-blue-island-mobile.web
 import portfolioYouEyes from "./assets/portfolio-you-eyes.webp";
 import portfolioYouEyesTablet from "./assets/portfolio-you-eyes-tablet.webp";
 import portfolioYouEyesMobile from "./assets/portfolio-you-eyes-mobile.webp";
-import portfolioDogDreams from "./assets/portfolio-dogdreams.webp";
-import portfolioDogDreamsTablet from "./assets/portfolio-dogdreams-tablet.webp";
-import portfolioDogDreamsMobile from "./assets/portfolio-dogdreams-mobile.webp";
 import portfolioRestaurant from "./assets/portfolio-restaurante-full.webp";
 import portfolioRestaurantTablet from "./assets/portfolio-restaurante-tablet-full.webp";
 import portfolioRestaurantMobile from "./assets/portfolio-restaurante-mobile.webp";
@@ -50,15 +47,6 @@ import shotYouMultimediaMobile from "./assets/pantallas/you-multimedia-mobile.we
 import shotYouPie from "./assets/pantallas/you-pie.webp";
 import shotYouPieTablet from "./assets/pantallas/you-pie-tablet.webp";
 import shotYouPieMobile from "./assets/pantallas/you-pie-mobile.webp";
-import shotDogHotel from "./assets/pantallas/dog-hotel.webp";
-import shotDogHotelTablet from "./assets/pantallas/dog-hotel-tablet.webp";
-import shotDogHotelMobile from "./assets/pantallas/dog-hotel-mobile.webp";
-import shotDogReservar from "./assets/pantallas/dog-reservar.webp";
-import shotDogReservarTablet from "./assets/pantallas/dog-reservar-tablet.webp";
-import shotDogReservarMobile from "./assets/pantallas/dog-reservar-mobile.webp";
-import shotDogServicios from "./assets/pantallas/dog-servicios.webp";
-import shotDogServiciosTablet from "./assets/pantallas/dog-servicios-tablet.webp";
-import shotDogServiciosMobile from "./assets/pantallas/dog-servicios-mobile.webp";
 import shotLuxPortada from "./assets/pantallas/lux-portada.webp";
 import shotLuxPortadaTablet from "./assets/pantallas/lux-portada-tablet.webp";
 import shotLuxPortadaMobile from "./assets/pantallas/lux-portada-mobile.webp";
@@ -84,7 +72,7 @@ const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41
 // The legal notice (/aviso-legal) stays off the public site until its [COMPLETAR] details (owner, NIF,
 // address) are filled in. Set to true to publish it: route, footer link and sitemap entry come back.
 const SHOW_LEGAL_NOTICE = false;
-const EMAIL = "hola@holaclarea.com";
+const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
 const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
 const AGENDA_WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quiero una demo de la agenda online con el nombre y los servicios de mi negocio.")}`;
@@ -149,8 +137,8 @@ const services = [
     landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
     cta: "Quiero la agenda",
     slug: "agenda-automatica",
-    image: portfolioDogDreamsTablet,
-    imageAlt: "Reserva de citas de la clínica veterinaria DogDreams",
+    image: shotHuellaReservarTablet,
+    imageAlt: "Reserva de citas en la demo de Huella Norte",
     pageTitle: "Agenda automática",
     pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
     metaTitle: "Agenda automática con recordatorio por email | Clarea",
@@ -201,35 +189,6 @@ const services = [
   },
 ];
 
-
-// The line-up: every web and every automation, with its time and price.
-const lineup = [
-  {
-    group: "Webs que hago",
-    rows: [
-      ["Landing page", "Una página, una acción: escribirte", "3 días", "desde 500 €"],
-      ["Web corporativa", "Servicios, quién eres y contacto", "3 días", "desde 500 €"],
-      ["Micrositio", "Un producto, un evento o una campaña", "3 días", "desde 500 €"],
-      ["Portafolio online", "Tu trabajo, para creativos", "3 días", "desde 500 €"],
-      ["Blog o revista digital", "Artículos que atraen visitas", "a medida", "presupuesto en 48 h"],
-      ["Tienda online", "Catálogo, carrito, pago y envíos", "a medida", "presupuesto en 48 h"],
-      ["Aplicación web", "Paneles y portales de clientes", "a medida", "presupuesto en 48 h"],
-    ],
-  },
-  {
-    group: "Lo que automatizo",
-    rows: [
-      ["Agenda automática", "Reservas con confirmación al instante", "5 días", "250 € + 29 €/mes (lanzamiento)"],
-      ["Recordatorio por email", "Un aviso 24 horas antes de cada cita", "5 días", "en la agenda"],
-      ["Recordatorios por WhatsApp", "El aviso de 24 horas, también por WhatsApp", "a medida", "extra opcional"],
-      ["Formularios conectados", "Cada consulta, a tu correo o WhatsApp", "1–2 semanas", "desde 390 €"],
-      ["Seguimiento de clientes", "Mensajes a quien no ha respondido", "1–2 semanas", "desde 390 €"],
-      ["Respuestas automáticas", "La primera respuesta, a cualquier hora", "1–2 semanas", "desde 390 €"],
-      ["Procesos a medida", "Datos entre herramientas e informes", "1–2 semanas", "desde 390 €"],
-      ["Mantenimiento", "Actualizaciones y 2 h de mejoras", "cada mes", "49 € al mes"],
-    ],
-  },
-];
 
 // The home services section: two tabs of cards, no prices, every card with its delivery time.
 const serviceCatalog = [
@@ -401,6 +360,9 @@ function cardId(name) {
 }
 
 // Where each catalog block is explained in detail: the service page of its category.
+// Pages shown on a black ground, with no white anywhere.
+const DARK_ROUTES = ["/agenda-online", "/servicios/desarrollo-web-ecommerce", "/servicios/automatizacion-a-medida"];
+
 const catalogPage = { web: "/servicios/desarrollo-web-ecommerce", automatizaciones: "/servicios/automatizacion-a-medida" };
 
 // schema.org Service for every card, rendered into the prerendered HTML.
@@ -500,25 +462,6 @@ const portfolioProjects = [
     ],
     name: "Blue Island Boats",
     webType: "Web de reservas",
-  },
-  {
-    title: "Citas confirmadas sin llamar a nadie",
-    problem: "Confirmar cada cita exigía llamar a los clientes uno a uno, y los huecos libres se quedaban vacíos.",
-    category: "Hotel, guardería y spa canino",
-    url: "https://veterinaria-dd.vercel.app/",
-    summary: "Reserva online con recordatorio automático y reagenda de los huecos libres.",
-    tags: ["Recordatorios 24h antes por WhatsApp", "Formulario previo conectado al CRM", "Reagenda automática para huecos libres", "Panel interno para seguimiento comercial"],
-    result: "Reserva una visita de prueba.",
-    image: portfolioDogDreams,
-    tablet: portfolioDogDreamsTablet,
-    mobile: portfolioDogDreamsMobile,
-    screens: [
-      [shotDogHotel, "Portada", shotDogHotelTablet, shotDogHotelMobile],
-      [shotDogServicios, "Lo que hacemos", shotDogServiciosTablet, shotDogServiciosMobile],
-      [shotDogReservar, "Reservar por WhatsApp", shotDogReservarTablet, shotDogReservarMobile],
-    ],
-    name: "DogDreams",
-    webType: "Agenda para cita previa",
   },
   {
     title: "Carta digital con pedido online para restaurantes",
@@ -679,7 +622,7 @@ function App({ initialRoute }) {
   return (
     <div className="min-h-[100dvh] overflow-x-clip">
       <SkipLink />
-      <Nav navigate={navigate} goToSection={goToSection} isHome={isHome} />
+      <Nav navigate={navigate} goToSection={goToSection} isHome={isHome} dark={DARK_ROUTES.includes(route)} />
       <main id="contenido">
         {route === "/portfolio" ? (
           <PortfolioPage onChooseService={chooseService} />
@@ -907,28 +850,6 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
   );
 }
 
-function Lineup({ groups }) {
-  return (
-    <section id="servicios" aria-label="Servicios" className="section wrap on-dark md:pr-[104px]">
-      {groups.map(({ group, rows }, groupIndex) => (
-        <div key={group}>
-          <h2 className={`lineup-head font-normal ${groupIndex === 0 ? "!mt-0" : ""}`}>{group}</h2>
-          <ul>
-            {rows.map(([name, what, when, price], index) => (
-              <li key={name} data-reveal style={{ "--d": index % 4 }} className="lineup-row">
-                <span>{name}</span>
-                <span className="what">{what}</span>
-                <span className="when">{when}</span>
-                <span className="price text-right">{price}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </section>
-  );
-}
-
 // Questions as an accessible accordion (<details>/<summary>, keyboard and screen readers for free),
 // styled after the neubrutalist accordion from 21st.dev: thick outline, hard shadow, a + that turns into ×.
 function Faq({ items, title = "Preguntas frecuentes", id = "preguntas" }) {
@@ -1112,8 +1033,8 @@ function Contact({ selectedService, onServiceChange, navigate }) {
 
       <div>
         <a href={`mailto:${EMAIL}`} className="email-display">
-          hola@<wbr />
-          holaclarea.com
+          ubedadesarrolloweb@<wbr />
+          gmail.com
         </a>
         <div className="t-small mt-8 flex flex-col gap-3 sm:flex-row sm:justify-between">
           <p>
@@ -1182,11 +1103,10 @@ function ServiceCatalog({ block, navigate }) {
 
 function ServicePage({ service, navigate, onChooseService }) {
   const otherServices = services.filter((other) => other.id !== service.id);
-  const isWeb = service.id === "web-profesional";
   const catalog = serviceCatalog.find((block) => catalogPage[block.id] === servicePath(service));
 
   return (
-    <>
+    <div className={DARK_ROUTES.includes(servicePath(service)) ? "dark-page" : undefined}>
       <section className="wrap pb-[var(--section)] pt-36">
         <nav aria-label="Ruta" className="t-small muted">
           <a
@@ -1253,8 +1173,6 @@ function ServicePage({ service, navigate, onChooseService }) {
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
 
-      {isWeb && <Lineup groups={[lineup[0]]} />}
-
       <Faq items={service.faqs} title={`Sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
 
       <section aria-labelledby="otros-title" className="section wrap">
@@ -1281,7 +1199,7 @@ function ServicePage({ service, navigate, onChooseService }) {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 }
 

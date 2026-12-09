@@ -26,9 +26,12 @@ const steps = [
   ["La cita aparece en tu Google Calendar", "En la agenda del profesional que la atiende, sin que copies nada."],
 ];
 
-const notIncluded = ["Pagos online", "Recordatorios por WhatsApp (extra opcional)", "Lista de espera", "Historial clínico"];
-
 export const agendaFaqs = [
+  [
+    "¿Para qué negocios sirve?",
+    "Para negocios que trabajan con cita previa, de 1 a 6 profesionales, y que hoy dan las horas por WhatsApp o por teléfono. Está pensada sobre todo para peluquerías caninas y felinas y clínicas veterinarias pequeñas, y también sirve para peluquerías y barberías; centros de estética, uñas y pestañas; fisioterapia, osteopatía y masajes; psicología, nutrición y otras consultas, y entrenamiento personal. ¿Tu negocio no está en la lista? Si atiendes con cita, escríbeme y lo vemos.",
+  ],
+  ["¿Qué no incluye todavía?", "Por ahora no incluye pagos online, lista de espera ni historial clínico. Los recordatorios por WhatsApp se pueden añadir como extra opcional."],
   ["¿Uso mi Google Calendar?", "Sí. Cada cita aparece sola en el Google Calendar de cada profesional, y lo que bloquees en él deja de estar disponible en la web de reservas."],
   ["¿Puedo bloquear vacaciones?", "Sí. Bloquéalas en tu Google Calendar y esas horas desaparecen de la web, para que nadie reserve cuando no estás."],
   ["¿Cobráis comisión?", "No. No hay comisión por reserva: pagas la puesta en marcha y la cuota mensual, y nada más."],
@@ -80,7 +83,7 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
   );
 
   return (
-    <>
+    <div className="dark-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       <section aria-labelledby="agenda-title" className="wrap pb-[var(--section)] pt-36">
@@ -145,29 +148,6 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
         </ol>
       </section>
 
-      <section aria-label="Para quién es y qué no incluye" className="section wrap bg-surface">
-        <div className="grid12 gap-y-12">
-          <div className="col-span-12 lg:col-span-5">
-            <h2 data-reveal className="t-lead font-medium">
-              Para quién es
-            </h2>
-            <p data-reveal style={{ "--d": 1 }} className="mt-4 max-w-[44ch]">
-              Peluquerías caninas y clínicas veterinarias pequeñas, de 1 a 6 profesionales.
-            </p>
-          </div>
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h2 data-reveal className="t-lead font-medium">
-              Qué no incluye todavía
-            </h2>
-            <ul data-reveal style={{ "--d": 1 }} className="agenda-missing mt-4">
-              {notIncluded.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       <section aria-labelledby="agenda-precio" className="agenda-price section wrap">
         <div data-reveal className="on-accent task-cta">
           <h2 id="agenda-precio" className="t-head max-w-[18ch]">
@@ -204,6 +184,6 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
           </a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

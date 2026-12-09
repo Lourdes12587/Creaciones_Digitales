@@ -205,7 +205,6 @@ const services = [
     pageTitle: "Automatizaciones",
     eyebrow: "Automatizaciones para pequeños negocios en Barcelona",
     faqTitle: "Preguntas frecuentes sobre automatizaciones",
-    pageLead: "Flujos con n8n que conectan correo, hojas de cálculo, CRM y WhatsApp.",
     metaTitle: "Automatización de procesos con n8n en Barcelona | Clarea",
     metaDescription:
       "Automatizaciones con n8n para negocios de Barcelona: seguimiento de clientes, presupuestos, reseñas y WhatsApp. Pide tu presupuesto cerrado en 48 h.",

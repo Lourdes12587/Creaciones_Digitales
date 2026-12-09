@@ -69,9 +69,9 @@ import shotHuellaReservarMobile from "./assets/pantallas/huella-reservar-mobile.
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
 const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41-4f6e-9a12-cd0a8e7f4b21/chat";
-// The legal notice (/aviso-legal) stays off the public site until its [COMPLETAR] details (owner, NIF,
-// address) are filled in. Set to true to publish it: route, footer link and sitemap entry come back.
-const SHOW_LEGAL_NOTICE = false;
+// The legal notice (/aviso-legal): route, footer link and sitemap entry. Its TODO-MARIA data (NIF, address)
+// are still pending. Set to false to take it off the site.
+const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
 const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
@@ -612,7 +612,7 @@ function App({ initialRoute }) {
             intro="Quién está detrás de esta web y en qué condiciones puedes usarla, como pide la Ley de Servicios de la Sociedad de la Información (LSSI-CE)."
             sections={legalNoticeSections}
             navigate={navigate}
-            updated="noviembre de 2026"
+            updated="diciembre de 2026"
           />
         ) : currentService ? (
           <ServicePage service={currentService} navigate={navigate} onChooseService={chooseService} />
@@ -1342,35 +1342,24 @@ const privacySections = [
   ],
 ];
 
-// Legal notice required by the LSSI-CE (art. 10). [COMPLETAR] marks data only the owner can provide.
+// Legal notice required by the LSSI-CE (art. 10). Revisar con gestoría.
+// TODO-MARIA marks data only the owner can provide.
 const legalNoticeSections = [
+  ["Titular de la web", `Esta web (${SITE_HOST}) pertenece a María de Lourdes Ortiz Ubeda, que presta sus servicios con el nombre comercial Clarea.`],
+  ["NIF", "TODO-MARIA"],
+  ["Domicilio a efectos de notificaciones", "TODO-MARIA"],
+  ["Contacto", `Correo electrónico: ${EMAIL}. Teléfono: ${PHONE}.`],
   [
-    "Titular de la web",
-    `Esta web (${SITE_HOST}) pertenece a [COMPLETAR: nombre y apellidos o razón social], que presta sus servicios con el nombre comercial Clarea.`,
-  ],
-  ["NIF", "[COMPLETAR: NIF o CIF]"],
-  ["Domicilio", "[COMPLETAR: domicilio a efectos de notificaciones], Barcelona (España)."],
-  ["Contacto", `Correo electrónico: ${EMAIL}. Teléfono y WhatsApp: ${PHONE}.`],
-  ["Datos registrales", "[COMPLETAR: si eres una sociedad, los datos de inscripción en el Registro Mercantil; si trabajas como autónoma, borra este apartado]"],
-  [
-    "Actividad",
-    "Diseño y desarrollo de webs y tiendas online, agendas automáticas y automatización de procesos para negocios.",
-  ],
-  [
-    "Condiciones de uso",
-    "Al navegar por esta web aceptas usarla de forma lícita y no dañar su funcionamiento ni el de los sistemas que la sostienen. La información que contiene es orientativa: los precios, plazos y condiciones de cada encargo se fijan en el presupuesto que te envío por escrito.",
+    "Objeto de la web",
+    "Dar a conocer los servicios de Clarea (agenda online, diseño web y automatizaciones para negocios) y permitir que contactes para pedir información o un presupuesto. La información que contiene es orientativa: los precios, plazos y condiciones de cada encargo se fijan en el presupuesto que te envío por escrito.",
   ],
   [
     "Propiedad intelectual e industrial",
     "Los textos, el diseño, el código, el logotipo y la marca Clarea pertenecen a su titular y no se pueden copiar, distribuir ni modificar sin permiso por escrito. Las capturas de los proyectos del portfolio se muestran como ejemplo del trabajo realizado; los nombres y marcas de esos proyectos pertenecen a sus respectivos titulares.",
   ],
   [
-    "Enlaces a otras webs",
-    "Esta web enlaza a servicios externos, como Instagram o las webs del portfolio. No me hago responsable de su contenido ni de sus políticas, que puedes consultar en cada uno de ellos.",
-  ],
-  [
     "Responsabilidad",
-    "Reviso que la información de esta web sea correcta y esté actualizada, pero no puedo garantizar que no contenga errores ni que esté disponible en todo momento. Si ves algo incorrecto, escríbeme y lo corrijo.",
+    "Reviso que la información de esta web sea correcta y esté actualizada, pero no puedo garantizar que no contenga errores ni que esté disponible en todo momento. Esta web enlaza a servicios externos, como Instagram o las webs del portfolio, de cuyo contenido no soy responsable. Si ves algo incorrecto, escríbeme y lo corrijo.",
   ],
   [
     "Legislación aplicable",

@@ -361,7 +361,7 @@ function cardId(name) {
 
 // Where each catalog block is explained in detail: the service page of its category.
 // Pages shown on a black ground, with no white anywhere.
-const DARK_ROUTES = ["/agenda-online", "/servicios/desarrollo-web-ecommerce", "/servicios/automatizacion-a-medida"];
+const DARK_ROUTES = ["/portfolio", "/agenda-online", "/servicios/desarrollo-web-ecommerce", "/servicios/automatizacion-a-medida"];
 
 const catalogPage = { web: "/servicios/desarrollo-web-ecommerce", automatizaciones: "/servicios/automatizacion-a-medida" };
 
@@ -1205,13 +1205,13 @@ function ServicePage({ service, navigate, onChooseService }) {
 
 function PortfolioPage({ onChooseService }) {
   return (
-    <>
+    <div className="dark-page">
       <section className="wrap pb-16 pt-36">
         <h1 data-reveal className="t-head">
           Webs hechas
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[38ch]">
-          Cinco proyectos reales y una demo. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
+          Cuatro proyectos reales y una demo. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
         </p>
         <a
           href="/#contacto"
@@ -1295,7 +1295,7 @@ function PortfolioPage({ onChooseService }) {
           Contacta <span className="arrow" aria-hidden="true">→</span>
         </a>
       </section>
-    </>
+    </div>
   );
 }
 

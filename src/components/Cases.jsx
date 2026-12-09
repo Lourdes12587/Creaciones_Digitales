@@ -38,23 +38,10 @@ export default function Cases({ projects, navigate, Showcase, children }) {
 
   return (
     <section id="trabajos" aria-labelledby="trabajos-title" className="cases section wrap">
-      <div className="cases-head">
-        <h2 id="trabajos-title" data-reveal className="cases-title">
-          Webs hechas
-        </h2>
-        <a
-          href="/portfolio"
-          onClick={(event) => {
-            event.preventDefault();
-            navigate("/portfolio");
-          }}
-          data-reveal
-          style={{ "--d": 1 }}
-          className="cases-all"
-        >
-          Ver el portfolio completo <span className="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
+      {/* The heading stays for screen readers and search engines; it is not shown. */}
+      <h2 id="trabajos-title" className="sr-only">
+        Webs hechas
+      </h2>
 
       <div className="cases-grid">
         {/* One case at a time, moved with the previous and next arrows. */}
@@ -118,6 +105,19 @@ export default function Cases({ projects, navigate, Showcase, children }) {
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
+
+      <div className="cases-foot">
+        <a
+          href="/portfolio"
+          onClick={(event) => {
+            event.preventDefault();
+            navigate("/portfolio");
+          }}
+          className="cases-all"
+        >
+          Ver el portfolio completo <span className="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
       {children}
     </section>

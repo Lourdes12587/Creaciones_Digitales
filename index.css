@@ -1095,16 +1095,8 @@
 
 /* ---------- Cases: deep magenta chapter ---------- */
 .cases {
-  background: var(--color-foreground);
+  background: var(--color-night);
   color: var(--color-card);
-}
-
-.cases-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
 }
 
 .cases-all {
@@ -1128,7 +1120,11 @@
 .cases-grid {
   display: grid;
   gap: 40px;
-  margin-top: clamp(40px, 6vw, 80px);
+}
+
+/* The portfolio link sits under the case, aligned with it. */
+.cases-foot {
+  margin-top: 40px;
 }
 
 .case-preview {
@@ -1203,7 +1199,7 @@
 
 .case-stage .case-arrow {
   pointer-events: auto;
-  background: var(--color-foreground); /* mismo color que la sección, para tapar el borde del marco */
+  background: var(--color-night); /* mismo color que la sección, para tapar el borde del marco */
 }
 
 .case-stage .case-arrow:first-child { transform: translateX(-50%); }
@@ -2190,6 +2186,14 @@
   max-width: 64rem;
 }
 
+/* The case (name, image, story, button) is one centred column in the section, not pinned to the left. */
+.case-panel,
+.cases-foot {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
 /* ---------- /agenda-online: landing page for dog groomers and vets ---------- */
 .agenda-eyebrow {
   font-size: var(--step-small);
@@ -2303,4 +2307,19 @@
 .faq-title {
   hyphens: auto;
   overflow-wrap: break-word;
+}
+
+/* ---------- Home: the cases sit on deep magenta, set apart from the black services above ---------- */
+/* Tighter paddings on both sides of the change of colour, so there is no big empty gap. */
+.services-body {
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.cases {
+  padding-top: clamp(56px, 8vw, 96px);
+  background: var(--color-foreground);
+}
+
+.case-stage .case-arrow {
+  background: var(--color-foreground);
 }

@@ -1160,7 +1160,6 @@ function ServiceCatalog({ block, navigate }) {
 }
 
 function ServicePage({ service, navigate, onChooseService }) {
-  const otherServices = services.filter((other) => other.id !== service.id);
   const catalog = serviceCatalog.find((block) => catalogPage[block.id] === servicePath(service));
 
   return (
@@ -1250,30 +1249,6 @@ function ServicePage({ service, navigate, onChooseService }) {
 
       <Faq items={service.faqs} title={service.faqTitle} id="preguntas-servicio" />
 
-      <section aria-labelledby="otros-title" className="section wrap">
-        <h2 id="otros-title" data-reveal className="t-lead mb-10 font-medium">
-          Otros servicios
-        </h2>
-        <ul>
-          {otherServices.map((other, index) => (
-            <li key={other.id} data-reveal style={{ "--d": index + 1 }}>
-              <a
-                href={servicePath(other)}
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigate(servicePath(other));
-                }}
-                className="work-name"
-              >
-                <span className="t-head">{other.title}</span>
-                <span className="t-lead">
-                  {other.timeline}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

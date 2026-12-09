@@ -71,9 +71,9 @@ import shotHuellaReservarMobile from "./assets/pantallas/huella-reservar-mobile.
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
 const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41-4f6e-9a12-cd0a8e7f4b21/chat";
-// The legal notice (/aviso-legal) stays off the public site until its [COMPLETAR] details (owner, NIF,
-// address) are filled in. Set to true to publish it: route, footer link and sitemap entry come back.
-const SHOW_LEGAL_NOTICE = false;
+// The legal notice (/aviso-legal): route, footer link and sitemap entry. Its NIF and address are still
+// TODO-MARIA (see legalNoticeSections).
+const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
 const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
@@ -576,7 +576,7 @@ export const SITE_PAGES = [
         {
           route: "/aviso-legal",
           title: "Aviso legal | Clarea",
-          description: "Datos del titular de la web de Clarea, condiciones de uso, propiedad intelectual y legislación aplicable.",
+          description: "Aviso legal de Clarea, estudio de Barcelona de agendas online, webs y automatizaciones: titular, contacto, condiciones de uso y legislación aplicable.",
         },
       ]
     : []),
@@ -669,7 +669,7 @@ function App({ initialRoute }) {
             intro="Quién está detrás de esta web y en qué condiciones puedes usarla, como pide la Ley de Servicios de la Sociedad de la Información (LSSI-CE)."
             sections={legalNoticeSections}
             navigate={navigate}
-            updated="noviembre de 2026"
+            updated="diciembre de 2026"
           />
         ) : currentService ? (
           <ServicePage service={currentService} navigate={navigate} onChooseService={chooseService} />
@@ -1401,18 +1401,18 @@ const privacySections = [
 ];
 
 // Legal notice required by the LSSI-CE (art. 10). [COMPLETAR] marks data only the owner can provide.
+// Revisar con gestoría: titular, NIF, domicilio y el resto del texto antes de darlo por definitivo.
 const legalNoticeSections = [
   [
     "Titular de la web",
-    `Esta web (${SITE_HOST}) pertenece a [COMPLETAR: nombre y apellidos o razón social], que presta sus servicios con el nombre comercial Clarea.`,
+    `Esta web (${SITE_HOST}) pertenece a María de Lourdes Ortiz Ubeda, que presta sus servicios con el nombre comercial Clarea.`,
   ],
-  ["NIF", "[COMPLETAR: NIF o CIF]"],
-  ["Domicilio", "[COMPLETAR: domicilio a efectos de notificaciones], Barcelona (España)."],
+  ["NIF", "TODO-MARIA"],
+  ["Domicilio a efectos de notificaciones", "TODO-MARIA, Barcelona (España)."],
   ["Contacto", `Correo electrónico: ${EMAIL}. Teléfono y WhatsApp: ${PHONE}.`],
-  ["Datos registrales", "[COMPLETAR: si eres una sociedad, los datos de inscripción en el Registro Mercantil; si trabajas como autónoma, borra este apartado]"],
   [
-    "Actividad",
-    "Diseño y desarrollo de webs y tiendas online, agendas automáticas y automatización de procesos para negocios.",
+    "Objeto de la web",
+    "Dar a conocer los servicios de Clarea (agendas online, diseño web y automatizaciones para negocios) y facilitar el contacto con quien quiera contratarlos.",
   ],
   [
     "Condiciones de uso",
@@ -1432,7 +1432,7 @@ const legalNoticeSections = [
   ],
   [
     "Legislación aplicable",
-    "Este aviso legal se rige por la legislación española. Para cualquier controversia, serán competentes los juzgados y tribunales que correspondan según la ley; si actúas como consumidor, los de tu domicilio.",
+    "Este aviso legal se rige por la legislación española, en especial por la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE). Para cualquier controversia, serán competentes los juzgados y tribunales que correspondan según la ley; si actúas como consumidor, los de tu domicilio.",
   ],
 ];
 

@@ -1,4 +1,4 @@
-// /servicios/agenda-automatica: the full explanation of the online agenda for any business with appointments.
+// /servicios/agenda-automatica: the explanation of the online agenda for any business with appointments.
 // Only content that already exists on /agenda-online and on the home page, rearranged for any sector,
 // and drawn with the site's existing pieces (catalog cards, numbered steps, sector chips, the pink box).
 import { AGENDA_DEMO_URL, AGENDA_PRICE } from "../site";
@@ -22,27 +22,6 @@ const sectors = [
 export default function AgendaDetails({ navigate, maintenance }) {
   return (
     <>
-      <section aria-labelledby="agenda-que-es" className="section wrap">
-        <h2 id="agenda-que-es" data-reveal className="t-head max-w-[20ch]">
-          ¿Qué es la agenda online?
-        </h2>
-        <div className="grid12 mt-10 gap-y-6">
-          <p data-reveal style={{ "--d": 1 }} className="t-lead col-span-12 max-w-[44ch] lg:col-span-6">
-            Es tu propia web de reservas, con tu nombre, tu logo, tus colores, tus servicios y tus precios. Tus clientes reservan desde el móvil, también de noche o en domingo, y tú dejas de dar citas por WhatsApp.
-          </p>
-          <div data-reveal style={{ "--d": 2 }} className="col-span-12 max-w-[56ch] lg:col-span-5 lg:col-start-8">
-            <ul className="catalog-includes">
-              <li>Eligen servicio, profesional y hora.</li>
-              <li>Reciben la confirmación al instante por email y un recordatorio 24 horas antes.</li>
-              <li>Cambian o cancelan la cita desde el email, sin llamarte.</li>
-              <li>Cada cita aparece sola en tu Google Calendar.</li>
-              <li>No pagas comisiones por reserva.</li>
-            </ul>
-            <p className="mt-6">Tú te dedicas a tus clientes; la agenda se ocupa del resto.</p>
-          </div>
-        </div>
-      </section>
-
       <section aria-labelledby="agenda-como" className="section wrap">
         <h2 id="agenda-como" data-reveal className="t-head">
           Cómo funciona

@@ -111,11 +111,10 @@ const services = [
     slug: "agenda-automatica",
     image: shotHuellaReservarTablet,
     imageAlt: "Reserva de citas en la demo de Huella Norte",
-    pageTitle: "Agenda online",
+    pageTitle: "Agenda online con reservas y recordatorios automáticos",
     pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
-    metaTitle: "Agenda automática con recordatorio por email | Clarea",
-    metaDescription:
-      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes. Lanzamiento: 250 € + 29 €/mes + IVA.",
+    metaTitle: "Agenda online con recordatorios para negocios en Barcelona | Clarea",
+    metaDescription: "Agenda online para negocios con cita en Barcelona: reservas 24 h, recordatorio por email y tu Google Calendar al día. Prueba la demo y pide la tuya hoy.",
     problem:
       "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda online confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
     faqs: [
@@ -145,10 +144,9 @@ const services = [
     slug: "desarrollo-web-ecommerce",
     image: portfolioBlueIsland,
     imageAlt: "Web de Blue Island Boats, hecha por Clarea",
-    pageTitle: "Diseño web",
-    metaTitle: "Desarrollo web y tiendas online | Clarea",
-    metaDescription:
-      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs desde 500 € + IVA.",
+    pageTitle: "Diseño web para negocios de Barcelona",
+    metaTitle: "Diseño web para pequeños negocios en Barcelona | Clarea",
+    metaDescription: "Diseño web para pequeños negocios de Barcelona: webs claras y rápidas que explican lo que haces y hacen que te escriban. Pide presupuesto sin compromiso.",
     problem:
       "Si tu negocio vive solo en Instagram o en el boca a boca, cada persona que te busca en Google acaba en la web de otro. Una página clara, rápida y conectada a tu WhatsApp convierte esas búsquedas en consultas.",
     faqs: [
@@ -176,11 +174,10 @@ const services = [
     slug: "automatizacion-a-medida",
     image: FLOW_IMAGE,
     imageAlt: "Flujo de n8n del chat de esta web: mensaje recibido, agente de IA, memoria y hoja de preguntas frecuentes",
-    pageTitle: "Automatizaciones",
+    pageTitle: "Automatizaciones para pequeños negocios",
     pageLead: "Flujos con n8n que conectan correo, hojas de cálculo, CRM y WhatsApp.",
-    metaTitle: "Automatización de procesos con n8n | Clarea",
-    metaDescription:
-      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte. Desde 390 € + IVA.",
+    metaTitle: "Automatización de procesos con n8n en Barcelona | Clarea",
+    metaDescription: "Automatización de procesos con n8n para pequeños negocios de Barcelona: seguimiento, presupuestos, reseñas y facturas que van solos. Pide tu auditoría.",
     problem:
       "Copiar datos de un sitio a otro, mandar los mismos correos o pasar pedidos a una hoja de cálculo se come horas cada semana. Una automatización hace ese trabajo sola, sin errores y a cualquier hora.",
     faqs: [
@@ -483,17 +480,14 @@ export function servicePath(service) {
 export const SITE_PAGES = [
   {
     route: "/",
-    title: "Webs y automatizaciones en Barcelona | Clarea",
-    description:
-      "Webs que captan clientes, agendas automáticas con recordatorios por email y automatización de procesos para negocios. Auditoría gratuita de 30 minutos.",
+    title: "Agenda online, webs y automatizaciones en Barcelona | Clarea",
+    description: "Agenda online, diseño web y automatizaciones para pequeños negocios de Barcelona. Cuéntame qué tarea repites y te propongo cómo resolverla. Escríbeme.",
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription })),
   {
     route: "/agenda-online",
-    // Without "| Clarea": the brand would push the title past 60 characters.
-    title: "Agenda online para peluquerías caninas y veterinarias",
-    description:
-      "Agenda online para peluquerías caninas y veterinarias: reservas 24 h, recordatorio por email y tu Google Calendar al día. Lanzamiento: 250 € + 29 €/mes.",
+    title: "Agenda online para peluquerías caninas y veterinarias | Clarea",
+    description: "Agenda online para peluquerías caninas y veterinarias de Barcelona: tus clientes reservan solos y reciben recordatorio por email. Prueba la demo gratis.",
   },
   {
     route: "/portfolio",
@@ -1094,7 +1088,7 @@ function ServicePage({ service, navigate, onChooseService }) {
           </span>
           <span>{service.title}</span>
         </nav>
-        <h1 data-reveal className="t-head mt-8 max-w-[14ch]">
+        <h1 data-reveal className="t-head mt-8 max-w-[22ch]">
           {service.pageTitle}
         </h1>
         {service.pageLead && (
@@ -1143,7 +1137,7 @@ function ServicePage({ service, navigate, onChooseService }) {
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
 
-      <Faq items={service.faqs} title={`Sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
+      <Faq items={service.faqs} title={`Preguntas frecuentes sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
 
       <section aria-labelledby="otros-title" className="section wrap">
         <h2 id="otros-title" data-reveal className="t-lead mb-10 font-medium">

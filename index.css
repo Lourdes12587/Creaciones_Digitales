@@ -416,6 +416,16 @@
   font-weight: 700;
 }
 
+/* The page title, under the decorative slogan. */
+.hero-h1 {
+  max-width: 34ch;
+  margin-top: clamp(20px, 3vw, 32px);
+  font-family: var(--font-body);
+  font-size: var(--step-lead);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
 /* Sized so that "Tu negocio," (about 6.1 em wide in Syne) always ends before the first vertical line at 60 %,
    leaving room for the letters to move away from the pointer. */
 .hero-slogan {

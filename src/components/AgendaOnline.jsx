@@ -106,8 +106,8 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
         <p data-reveal className="agenda-eyebrow mt-8">
           Agenda online para peluquerías caninas y veterinarias
         </p>
-        <h1 id="agenda-title" data-reveal className="t-head mt-4 max-w-[18ch]">
-          Tus clientes reservan solos. Tú dejas de dar citas por WhatsApp.
+        <h1 id="agenda-title" data-reveal className="t-head mt-4 max-w-[22ch]">
+          Agenda online para peluquerías caninas: tus clientes reservan solos
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[44ch]">
           Reservas 24 h desde el móvil, confirmación y recordatorio por email, y cada cita en tu Google Calendar.

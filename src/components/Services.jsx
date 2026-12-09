@@ -25,8 +25,8 @@ export default function Services({ schema, summary, children }) {
           ))}
         </div>
         <h2 id="servicios-title" data-reveal className="services-title">
-          <span className="sr-only">Webs que captan clientes y automatizaciones que trabajan solas</span>
-          <span ref={titleRef} className="hero-field" aria-hidden="true">
+          {/* Written once: the letters are split for the pointer effect and read as one heading. */}
+          <span ref={titleRef} className="hero-field">
             {TITLE.map((line) => (
               <span key={line} className="line">
                 {line.split(" ").map((word, w) => (

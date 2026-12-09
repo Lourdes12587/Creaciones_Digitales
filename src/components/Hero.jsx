@@ -68,9 +68,9 @@ export default function Hero({ navigate, goToSection }) {
 
       <div className="hero-inner">
         <motion.div className="hero-copy" style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}>
-          <h1 id="hero-title" className="hero-title">
-            <span className="sr-only">Tu negocio, más claro. </span>
-            <span ref={sloganRef} className="hero-slogan hero-field" aria-hidden="true">
+          {/* Decorative slogan, written once: the letters are split for the pointer effect, and the page title is the H1 below. */}
+          <p className="hero-title" aria-hidden="true">
+            <span ref={sloganRef} className="hero-slogan hero-field">
               {SLOGAN.map((line, i) => (
                 <span key={line} className="line">
                   <span data-line style={{ "--i": i }}>
@@ -90,6 +90,9 @@ export default function Hero({ navigate, goToSection }) {
                 </span>
               ))}
             </span>
+          </p>
+          <h1 id="hero-title" className="hero-h1">
+            Agendas online, webs y automatizaciones para negocios de Barcelona
           </h1>
         </motion.div>
 

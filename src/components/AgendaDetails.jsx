@@ -55,15 +55,8 @@ export default function AgendaDetails({ navigate, maintenance }) {
         </ul>
         <p data-reveal style={{ "--d": 3 }} className="mt-8 max-w-[56ch]">
           ¿Tu negocio no está en la lista? Si atiendes con cita, escríbeme y lo vemos. Si tienes una peluquería canina o una veterinaria,{" "}
-          <a
-            href="/agenda-online"
-            onClick={(event) => {
-              event.preventDefault();
-              navigate("/agenda-online");
-            }}
-            className="link"
-          >
-            mira la agenda online preparada para tu sector
+          <a href={AGENDA_DEMO_URL} target="_blank" rel="noopener noreferrer" className="link">
+            mira la agenda online preparada para tu sector<span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
           .
         </p>

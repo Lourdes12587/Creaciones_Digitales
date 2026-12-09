@@ -166,7 +166,6 @@ const services = [
     imageAlt: "Reserva de citas en la demo de Huella del Norte",
     pageTitle: "Agenda online con reservas y recordatorios automáticos",
     faqTitle: "Preguntas frecuentes sobre la agenda online",
-    pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
     metaTitle: "Agenda online con recordatorios para negocios en Barcelona | Clarea",
     metaDescription:
       "Agenda online para negocios con cita en Barcelona: reservas 24 h, recordatorio por email y cambios sin llamar. Pide una demo con el nombre de tu negocio.",

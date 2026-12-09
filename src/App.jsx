@@ -1466,7 +1466,7 @@ const privacySections = [
   ],
 ];
 
-// Legal notice required by the LSSI-CE (art. 10). [COMPLETAR] marks data only the owner can provide.
+// Legal notice required by the LSSI-CE (art. 10). TODO-MARIA marks data only the owner can provide.
 // Revisar con gestoría: titular, NIF, domicilio y el resto del texto antes de darlo por definitivo.
 const legalNoticeSections = [
   [

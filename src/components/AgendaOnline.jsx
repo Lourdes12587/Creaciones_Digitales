@@ -2,6 +2,7 @@
 // Built from the site's own pieces (catalog cards, buttons, the accent box) so it keeps the current design.
 // The FAQ comes in as children, rendered with the site's shared accordion.
 import { AGENDA_DEMO_URL, AGENDA_PRICE, SITE_URL } from "../site";
+import Mantenimiento from "./Mantenimiento";
 
 // [title, one-line benefit]
 const features = [
@@ -142,6 +143,8 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
           <div className="mt-8">{demoLink("btn")}</div>
         </div>
       </section>
+
+      <Mantenimiento variant="incluido" />
 
       {children}
 

@@ -2009,6 +2009,34 @@
   margin-top: 40px;
 }
 
+/* ---------- Maintenance notice (Mantenimiento.jsx): a dark card like the others ---------- */
+.maintenance {
+  max-width: 64rem;
+  padding: clamp(24px, 3vw, 40px);
+  border: var(--line) solid var(--color-line-dark);
+  border-top-color: var(--color-primary);
+  background: var(--color-surface-dark);
+  color: var(--color-card);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.maintenance-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.maintenance-text {
+  max-width: 62ch;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.maintenance-link {
+  display: inline-block;
+  margin-top: 24px;
+}
+
 /* ---------- Home: the three service cards ---------- */
 .summary-grid {
   display: grid;

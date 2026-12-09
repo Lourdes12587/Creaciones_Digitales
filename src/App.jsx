@@ -11,6 +11,7 @@ import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
 import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
 import AgendaDetails from "./components/AgendaDetails";
+import Mantenimiento from "./components/Mantenimiento";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
 import portfolioBlueIslandTablet from "./assets/portfolio-blue-island-tablet.webp";
@@ -1191,7 +1192,9 @@ function ServicePage({ service, navigate, onChooseService }) {
       </section>
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
-      {service.id === "agenda-automatica" && <AgendaDetails navigate={navigate} />}
+      {service.id === "agenda-automatica" && <AgendaDetails navigate={navigate} maintenance={<Mantenimiento variant="incluido" />} />}
+      {service.id === "web-profesional" && <Mantenimiento variant="web" onContact={() => onChooseService(service.id)} />}
+      {service.id === "automatizaciones" && <Mantenimiento variant="automatizaciones" onContact={() => onChooseService(service.id)} />}
 
       <Faq items={service.faqs} title={service.faqTitle} id="preguntas-servicio" />
 

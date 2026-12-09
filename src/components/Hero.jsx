@@ -12,8 +12,8 @@ const SLOGAN = ["Tu negocio,", "más claro_"];
 
 // x: which of the four lines the node sits on; y: its height on that line.
 const nodes = [
-  { label: "Desarrollo web", href: "/servicios/desarrollo-web-ecommerce", tip: "Webs rápidas pensadas para que te escriban, listas en 3 días.", x: 0, y: "24%" },
-  { label: "Agenda automática", href: "/servicios/agenda-automatica", tip: "Reserva online, confirmación al instante y recordatorio por email.", x: 1, y: "52%" },
+  { label: "Diseño web", href: "/servicios/desarrollo-web-ecommerce", tip: "Webs rápidas pensadas para que te escriban, listas en 3 días.", x: 0, y: "24%" },
+  { label: "Agenda online", href: "/servicios/agenda-automatica", tip: "Reserva online, confirmación al instante y recordatorio por email.", x: 1, y: "52%" },
   { label: "Automatizaciones", href: "/servicios/automatizacion-a-medida", tip: "Conecto lo que ya usas para que trabaje solo.", x: 2, y: "34%" },
   { label: "Tienda online", href: "/servicios/desarrollo-web-ecommerce", tip: "Catálogo, carrito, pago y envíos.", x: 3, y: "62%" },
   { label: "Mantenimiento", href: "#servicios", tip: "Actualizaciones y mejoras cada mes.", x: 1, y: "78%" },
@@ -42,7 +42,7 @@ export default function Hero({ navigate, goToSection }) {
   }
 
   return (
-    <section ref={sectionRef} id="inicio" aria-labelledby="hero-title" className="hero">
+    <section ref={sectionRef} id="inicio" aria-labelledby="hero-h1" className="hero">
       <motion.div className="hero-photo-wrap" style={reduce ? undefined : { y: photoY, scale: photoScale }}>
       <picture>
         <source media="(max-width: 640px)" type="image/avif" srcSet={`${PHOTO}-828.avif`} />
@@ -70,18 +70,19 @@ export default function Hero({ navigate, goToSection }) {
 
       <div className="hero-inner">
         <motion.div className="hero-copy" style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}>
-          <h1 id="hero-title" className="hero-title">
-            <span className="sr-only">Tu negocio, más claro. </span>
-            <span ref={sloganRef} className="hero-slogan hero-field" aria-hidden="true">
+          {/* The slogan is decorative (a p, not the heading) and written once: the letters are spans. */}
+          <p className="hero-title">
+            <span ref={sloganRef} className="hero-slogan hero-field">
               {SLOGAN.map((line, i) => (
                 <span key={line} className="line">
+                  {i > 0 ? " " : null}
                   <span data-line style={{ "--i": i }}>
                     {line.split(" ").map((word, w) => (
                       <Fragment key={w}>
                         {w > 0 ? " " : null}
                         <span className="word">
                           {[...word].map((ch, c) => (
-                            <span key={c} data-ch className={`ch${ch === "_" ? " caret" : ""}`}>
+                            <span key={c} data-ch className={`ch${ch === "_" ? " caret" : ""}`} aria-hidden={ch === "_" ? "true" : undefined}>
                               {ch}
                             </span>
                           ))}
@@ -92,6 +93,9 @@ export default function Hero({ navigate, goToSection }) {
                 </span>
               ))}
             </span>
+          </p>
+          <h1 id="hero-h1" className="hero-h1">
+            Agendas online, webs y automatizaciones para negocios de Barcelona
           </h1>
         </motion.div>
 

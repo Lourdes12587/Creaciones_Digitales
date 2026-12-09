@@ -412,13 +412,27 @@
   max-width: calc(60vw - var(--edge) - 32px);
 }
 
+/* The slogan is a p now: it keeps the heading font it had as the H1. */
 .hero-title {
   margin: 0;
+  font-family: var(--font-heading);
   font-weight: 700;
+  text-wrap: balance;
 }
 
 /* Sized so that "Tu negocio," (about 6.1 em wide in Syne) always ends before the first vertical line at 60 %,
    leaving room for the letters to move away from the pointer. */
+/* The H1 under the slogan: lead size, so the slogan stays the big visual line. */
+.hero-h1 {
+  max-width: 30ch;
+  margin-top: 24px;
+  font-family: var(--font-body);
+  font-size: var(--step-lead);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 .hero-slogan {
   display: block;
   font-size: clamp(3rem, min(9.5vw, calc((60vw - var(--edge) - 56px) / 6.3)), 9.5rem);
@@ -1403,6 +1417,13 @@
   list-style: none;
 }
 
+/* The question is an H3 that looks exactly like the summary text. */
+.faq-q {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
@@ -2176,12 +2197,22 @@
 }
 
 /* ---------- /agenda-online: landing page for dog groomers and vets ---------- */
-.agenda-eyebrow {
+/* .eyebrow: the same label used as a small keyword line inside an H1. */
+.agenda-eyebrow,
+.eyebrow {
   font-size: var(--step-small);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+/* Inside a large heading: its own line, normal height, with the gap the label used to have. */
+.eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  line-height: 1.45;
 }
 
 /* The main call to action of the page: the same button, one size up. */

@@ -35,8 +35,8 @@ export const agendaFaqs = [
   ["¿Uso mi Google Calendar?", "Sí. Cada cita aparece sola en el Google Calendar de cada profesional, y lo que bloquees en él deja de estar disponible en la web de reservas."],
   ["¿Puedo bloquear vacaciones?", "Sí. Bloquéalas en tu Google Calendar y esas horas desaparecen de la web, para que nadie reserve cuando no estás."],
   ["¿Cobráis comisión?", "No. No hay comisión por reserva: pagas la puesta en marcha y la cuota mensual, y nada más."],
-  ["¿Qué pasa si dejo de pagar?", "[COMPLETAR: qué pasa con la agenda y con los datos del negocio si deja de pagar la cuota]"],
-  ["¿Dónde están los datos?", "En un alojamiento con HTTPS y copias de seguridad. [COMPLETAR: proveedor de alojamiento y país o región (UE)]"],
+  ["¿Qué pasa si dejo de pagar?", "TODO-MARIA: qué pasa con la agenda y con los datos del negocio si deja de pagar la cuota."],
+  ["¿Dónde están los datos?", "En un alojamiento con HTTPS y copias de seguridad. TODO-MARIA: proveedor de alojamiento y país o región (UE)."],
   ["¿Cuánto tarda en estar lista?", "La demo con el nombre y los servicios de tu negocio, en 48 horas. La agenda, lista en unos 5 días desde que cerramos la propuesta."],
 ];
 
@@ -82,10 +82,9 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
           </span>
           <span>Agenda online</span>
         </nav>
-        <p data-reveal className="agenda-eyebrow mt-8">
-          Agenda online para peluquerías caninas y veterinarias
-        </p>
-        <h1 id="agenda-title" data-reveal className="t-head mt-4 max-w-[18ch]">
+        {/* The eyebrow lives inside the H1 (same look as before: label, then the headline). */}
+        <h1 id="agenda-title" data-reveal className="t-head mt-8 max-w-[18ch]">
+          <span className="eyebrow">Agenda online para peluquerías caninas y veterinarias</span>{" "}
           Tus clientes reservan solos. Tú dejas de dar citas por WhatsApp.
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[44ch]">
@@ -162,6 +161,18 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
             Pedirla por el formulario <span className="arrow" aria-hidden="true">→</span>
           </a>
         </div>
+        <p data-reveal style={{ "--d": 2 }} className="mt-10">
+          <a
+            href="/servicios/agenda-automatica"
+            onClick={(event) => {
+              event.preventDefault();
+              navigate("/servicios/agenda-automatica");
+            }}
+            className="link"
+          >
+            Ver la agenda online para cualquier negocio <span className="arrow" aria-hidden="true">→</span>
+          </a>
+        </p>
       </section>
     </div>
   );

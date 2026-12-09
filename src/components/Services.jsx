@@ -25,10 +25,11 @@ export default function Services({ schema, summary, children }) {
           ))}
         </div>
         <h2 id="servicios-title" data-reveal className="services-title">
-          <span className="sr-only">Webs que captan clientes y automatizaciones que trabajan solas</span>
-          <span ref={titleRef} className="hero-field" aria-hidden="true">
-            {TITLE.map((line) => (
+          {/* One copy of the text: the letters are spans, so the heading reads as plain words. */}
+          <span ref={titleRef} className="hero-field">
+            {TITLE.map((line, i) => (
               <span key={line} className="line">
+                {i > 0 ? " " : null}
                 {line.split(" ").map((word, w) => (
                   <Fragment key={w}>
                     {w > 0 ? " " : null}

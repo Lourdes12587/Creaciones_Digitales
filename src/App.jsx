@@ -118,9 +118,11 @@ const services = [
     image: portfolioBlueIsland,
     imageAlt: "Web de Blue Island Boats, hecha por Clarea",
     pageTitle: "Desarrollo web",
-    metaTitle: "Desarrollo web y tiendas online | Clarea",
+    eyebrow: "Diseño web para negocios de Barcelona",
+    faqTitle: "Preguntas frecuentes sobre diseño web",
+    metaTitle: "Diseño web para pequeños negocios en Barcelona | Clarea",
     metaDescription:
-      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs en 3 días.",
+      "Diseño web para pequeños negocios de Barcelona: webs claras, con reservas o tienda online y listas para Google. Pide tu presupuesto cerrado en 48 h.",
     problem:
       "Si tu negocio vive solo en Instagram o en el boca a boca, cada persona que te busca en Google acaba en la web de otro. Una página clara, rápida y conectada a tu WhatsApp convierte esas búsquedas en consultas.",
     faqs: [
@@ -152,11 +154,12 @@ const services = [
     slug: "agenda-automatica",
     image: shotHuellaReservarTablet,
     imageAlt: "Reserva de citas en la demo de Huella Norte",
-    pageTitle: "Agenda automática",
+    pageTitle: "Agenda online con reservas y recordatorios automáticos",
+    faqTitle: "Preguntas frecuentes sobre la agenda online",
     pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
-    metaTitle: "Agenda automática con recordatorio por email | Clarea",
+    metaTitle: "Agenda online con recordatorios para negocios en Barcelona | Clarea",
     metaDescription:
-      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes.",
+      "Agenda online para negocios con cita en Barcelona: reservas 24 h, recordatorio por email y cambios sin llamar. Pide una demo con el nombre de tu negocio.",
     problem:
       "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
     faqs: [
@@ -187,10 +190,12 @@ const services = [
     image: FLOW_IMAGE,
     imageAlt: "Flujo de n8n del chat de esta web: mensaje recibido, agente de IA, memoria y hoja de preguntas frecuentes",
     pageTitle: "Automatizaciones",
+    eyebrow: "Automatizaciones para pequeños negocios en Barcelona",
+    faqTitle: "Preguntas frecuentes sobre automatizaciones",
     pageLead: "Flujos con n8n que conectan correo, hojas de cálculo, CRM y WhatsApp.",
-    metaTitle: "Automatización de procesos con n8n | Clarea",
+    metaTitle: "Automatización de procesos con n8n en Barcelona | Clarea",
     metaDescription:
-      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte.",
+      "Automatizaciones con n8n para negocios de Barcelona: seguimiento de clientes, presupuestos, reseñas y WhatsApp. Pide tu presupuesto cerrado en 48 h.",
     problem:
       "Copiar datos de un sitio a otro, mandar los mismos correos o pasar pedidos a una hoja de cálculo se come horas cada semana. Una automatización hace ese trabajo sola, sin errores y a cualquier hora.",
     faqs: [
@@ -528,22 +533,21 @@ export function servicePath(service) {
 export const SITE_PAGES = [
   {
     route: "/",
-    title: "Webs y automatizaciones en Barcelona | Clarea",
+    title: "Agenda online, webs y automatizaciones en Barcelona | Clarea",
     description:
-      "Webs que captan clientes, agendas automáticas con recordatorios por email y automatización de procesos para negocios. Auditoría gratuita de 30 minutos.",
+      "Agendas online, webs y automatizaciones para pequeños negocios con cita en Barcelona. Cuéntame qué repites cada semana y te preparo un presupuesto en 48 h.",
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription })),
   {
     route: "/agenda-online",
-    // Without "| Clarea": the brand would push the title past 60 characters.
-    title: "Agenda online para peluquerías caninas y veterinarias",
+    title: "Agenda online para peluquerías caninas y veterinarias | Clarea",
     description:
-      "Agenda online para peluquerías caninas y veterinarias: reservas 24 h, recordatorio por email y tu Google Calendar al día.",
+      "Agenda online para peluquerías caninas y veterinarias de Barcelona: reservas 24 h, recordatorio por email y Google Calendar al día. Prueba la demo ahora.",
   },
   {
     route: "/portfolio",
-    title: "Portfolio de webs y tiendas online | Clarea",
-    description: "Proyectos de Clarea: tiendas online, webs de reservas, agendas automáticas y webs a medida en React que puedes abrir y probar.",
+    title: "Portfolio de webs y agendas online | Clarea",
+    description: "Portfolio de Clarea, estudio de Barcelona: webs, tiendas online y agendas online para pequeños negocios. Mira los proyectos y pide el tuyo sin compromiso.",
   },
   {
     route: "/privacidad",
@@ -876,7 +880,7 @@ function Faq({ items, title = "Preguntas frecuentes", id = "preguntas" }) {
           {items.map(([question, answer], index) => (
             <details key={question} data-reveal style={{ "--d": index % 3 }} className="faq-item">
               <summary>
-                <span>{question}</span>
+                <h3 className="faq-q">{question}</h3>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>
               <p>{answer}</p>
@@ -1134,7 +1138,9 @@ function ServicePage({ service, navigate, onChooseService }) {
           </span>
           <span>{service.title}</span>
         </nav>
-        <h1 data-reveal className="t-head mt-8 max-w-[14ch]">
+        {/* Keyword line (eyebrow) inside the same H1, above the unchanged visible title. */}
+        <h1 data-reveal className={`t-head mt-8 ${service.eyebrow ? "max-w-[14ch]" : "max-w-[18ch]"}`}>
+          {service.eyebrow && <span className="eyebrow">{service.eyebrow}</span>}{service.eyebrow && " "}
           {service.pageTitle}
         </h1>
         {service.pageLead && (
@@ -1183,7 +1189,7 @@ function ServicePage({ service, navigate, onChooseService }) {
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
 
-      <Faq items={service.faqs} title={`Sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
+      <Faq items={service.faqs} title={service.faqTitle} id="preguntas-servicio" />
 
       <section aria-labelledby="otros-title" className="section wrap">
         <h2 id="otros-title" data-reveal className="t-lead mb-10 font-medium">

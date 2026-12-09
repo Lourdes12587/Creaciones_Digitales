@@ -73,7 +73,7 @@ const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formulario
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
 const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41-4f6e-9a12-cd0a8e7f4b21/chat";
 // The legal notice (/aviso-legal): route, footer link and sitemap entry. Its NIF and address are still
-// TODO-MARIA (see legalNoticeSections).
+// TODO-MARIA (the address, see legalNoticeSections).
 const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
@@ -122,7 +122,7 @@ const services = [
     schemaName: "Diseño web para pequeños negocios",
     schemaDescription: "Webs de negocio y landing pages, webs con reservas, tiendas online y rediseños para pequeños negocios de Barcelona. Incluye 30 días de soporte tras la entrega y, si quieres, mantenimiento mensual: actualizaciones, copias de seguridad, vigilancia de la web y cambios de textos y fotos.",
     image: portfolioBlueIsland,
-    imageAlt: "Web de Blue Island Boats, hecha por Clarea",
+    imageAlt: "Demo de Blue Island Boats, hecha por Clarea",
     pageTitle: "Desarrollo web",
     eyebrow: "Diseño web para negocios de Barcelona",
     faqTitle: "Preguntas frecuentes sobre diseño web",
@@ -163,7 +163,7 @@ const services = [
     schemaName: "Agenda online con reservas y recordatorios automáticos",
     schemaDescription: "Agenda online para negocios con cita: reservas 24 h, confirmación y recordatorio por email 24 horas antes, cambio o cancelación sin llamar y cada cita en Google Calendar. El mantenimiento está incluido en la cuota mensual: alojamiento, recordatorios, copias de seguridad y ajustes.",
     image: shotHuellaReservarTablet,
-    imageAlt: "Reserva de citas en la demo de Huella Norte",
+    imageAlt: "Reserva de citas en la demo de Huella del Norte",
     pageTitle: "Agenda online con reservas y recordatorios automáticos",
     faqTitle: "Preguntas frecuentes sobre la agenda online",
     pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
@@ -471,14 +471,12 @@ const portfolioProjects = [
     ],
     name: "DE LUX",
     webType: "Tienda online",
-    // Visible label: "Cliente" or "Proyecto de demostración".
-    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
     testPayments: true,
   },
   {
     // Demo project: no testimonials or figures, and it says so in the title.
-    title: "Huella Norte — agenda online con recordatorios (proyecto de demostración)",
-    problem: "Una peluquería canina y clínica veterinaria necesita que sus clientes reserven solos, sin dar cada cita por WhatsApp.",
+    title: "Huella del Norte — agenda online con recordatorios",
+    problem: "Que los clientes de una peluquería canina y clínica veterinaria reserven solos, sin dar cada cita por WhatsApp.",
     category: "Peluquería canina y veterinaria",
     url: AGENDA_DEMO_URL,
     urlLabel: "Probar la demo",
@@ -493,14 +491,12 @@ const portfolioProjects = [
       [shotHuellaServicios, "Lo que hacemos", shotHuellaServiciosTablet, shotHuellaServiciosMobile],
       [shotHuellaReservar, "Pide cita", shotHuellaReservarTablet, shotHuellaReservarMobile],
     ],
-    name: "Huella Norte",
-    webType: "Agenda online (demo)",
-    label: "Proyecto de demostración",
+    name: "Huella del Norte",
+    webType: "Agenda online",
   },
   {
     title: "Reservas de barco que no se pierden entre mensajes",
-    // Problem drafted from the project's own title and summary: review before launch.
-    problem: "Las solicitudes de reserva llegaban por mensajes sueltos y se perdían las de quien no contestaba.",
+    problem: "Que las solicitudes de reserva no se pierdan entre mensajes sueltos y que nadie se quede sin respuesta.",
     category: "Chárter náutico",
     url: "https://blue-island-boat.vercel.app/",
     summary: "Web de presentación con solicitud de presupuesto y seguimiento automático de quien no responde.",
@@ -522,11 +518,10 @@ const portfolioProjects = [
     ],
     name: "Blue Island Boats",
     webType: "Web de reservas",
-    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
   {
     title: "Carta digital con pedido online para restaurantes",
-    problem: "Pedir desde el móvil no era sencillo: el cliente necesitaba ver la carta y completar el pedido en pocos pasos.",
+    problem: "Que el cliente vea la carta y complete su pedido desde el móvil en pocos pasos.",
     category: "Restaurante",
     url: "https://zappi-app.vercel.app/",
     summary: "Tienda pensada para móvil: el cliente elige por categorías, añade al carrito y completa su pedido en pocos pasos.",
@@ -543,11 +538,10 @@ const portfolioProjects = [
     ],
     name: "Zappi",
     webType: "Carta con pedidos",
-    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
   {
     title: "Web de noticias a medida, rápida y fácil de ampliar",
-    problem: "El medio necesitaba crecer en secciones y categorías sin tener que rehacer la web cada vez.",
+    problem: "Un medio que pueda crecer en secciones y categorías sin rehacer la web cada vez.",
     category: "Medio digital",
     url: "https://you-eyes-net.vercel.app/",
     summary: "Portal desarrollado en React, preparado para sumar secciones y categorías sin rehacer el sitio.",
@@ -567,7 +561,6 @@ const portfolioProjects = [
     ],
     name: "You Eyes",
     webType: "Medio digital",
-    label: "TODO-MARIA: «Cliente» o «Proyecto de demostración»",
   },
 ];
 
@@ -593,9 +586,9 @@ export const SITE_PAGES = [
   },
   {
     route: "/portfolio",
-    title: "Portfolio de webs y agendas online | Clarea",
+    title: "Demos de webs y agendas online | Clarea",
     ogImage: "/og/portfolio.png",
-    description: "Portfolio de Clarea, estudio de Barcelona: webs, tiendas online y agendas online para pequeños negocios. Mira los proyectos y pide el tuyo sin compromiso.",
+    description: "Demos de webs, tiendas online y agendas online de Clarea, estudio de Barcelona. Pruébalas como lo haría un cliente y pide la tuya sin compromiso.",
   },
   {
     route: "/privacidad",
@@ -1289,10 +1282,10 @@ function PortfolioPage({ onChooseService }) {
     <div className="dark-page">
       <section className="wrap pb-16 pt-36">
         <h1 data-reveal className="t-head">
-          Webs hechas
+          Demos que puedes probar
         </h1>
-        <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[38ch]">
-          Proyectos que puedes abrir y probar: reserva, pide presupuesto o llega hasta el final de un pedido.
+        <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[46ch]">
+          Son proyectos de demostración, funcionales y listos para probar: puedes reservar, comprar o navegar como lo haría un cliente. Así ves exactamente cómo quedaría tu negocio antes de decidir.
         </p>
         <a
           href="/#contacto"
@@ -1317,7 +1310,7 @@ function PortfolioPage({ onChooseService }) {
                 {project.name}
               </h2>
               <p data-reveal style={{ "--d": 1 }} className="eyebrow mt-3 mb-0">
-                {project.label}
+                Demo
               </p>
               <p data-reveal style={{ "--d": 1 }} className="t-small muted mt-2">
                 {project.category} · {project.webType}
@@ -1481,7 +1474,7 @@ const legalNoticeSections = [
     "Titular de la web",
     `Esta web (${SITE_HOST}) pertenece a María de Lourdes Ortiz Ubeda, que presta sus servicios con el nombre comercial Clarea.`,
   ],
-  ["NIF", "TODO-MARIA"],
+  ["NIE", "Z1280486N"],
   ["Domicilio a efectos de notificaciones", "TODO-MARIA, Barcelona (España)."],
   ["Contacto", `Correo electrónico: ${EMAIL}. Teléfono y WhatsApp: ${PHONE}.`],
   [

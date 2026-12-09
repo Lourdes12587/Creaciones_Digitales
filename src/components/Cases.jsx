@@ -1,4 +1,4 @@
-// "Webs hechas": one case at a time, moved with previous and next arrows: the project's name, its device
+// "Demos que puedes probar": one case at a time, moved with previous and next arrows: the project's name, its device
 // preview (pattern from the 21st.dev "Portfolio Projects Showcase") and its story.
 // Each case reads business -> problem -> what I did -> result. Results are not invented: until there is
 // a real figure in project.outcome, the result row is left out.
@@ -38,9 +38,8 @@ export default function Cases({ projects, navigate, Showcase, children }) {
 
   return (
     <section id="trabajos" aria-labelledby="trabajos-title" className="cases section wrap">
-      {/* The heading stays for screen readers and search engines; it is not shown. */}
-      <h2 id="trabajos-title" className="sr-only">
-        Webs hechas
+      <h2 id="trabajos-title" data-reveal className="cases-title cases-title-center">
+        Demos que puedes probar
       </h2>
 
       <div className="cases-grid">
@@ -48,6 +47,7 @@ export default function Cases({ projects, navigate, Showcase, children }) {
         <div ref={panelRef} className="case-panel" role="region" aria-roledescription="carrusel" aria-label="Proyectos" aria-live="polite">
           <AnimatePresence mode="wait" initial={false} onExitComplete={restoreArrowFocus}>
             <motion.div key={project.name} {...swap}>
+              <p className="eyebrow case-label">Demo</p>
               <h3 className="case-name">
                 {project.name} <span className="case-type">{project.webType}</span>
               </h3>
@@ -76,13 +76,13 @@ export default function Cases({ projects, navigate, Showcase, children }) {
 
               <dl className="case-story">
                 <div>
-                  <dt>Negocio</dt>
+                  <dt>Demo</dt>
                   <dd>
                     {project.name}, {project.category.charAt(0).toLowerCase() + project.category.slice(1)}.
                   </dd>
                 </div>
                 <div>
-                  <dt>Problema</dt>
+                  <dt>Qué resuelve</dt>
                   <dd>{project.problem}</dd>
                 </div>
                 <div>

@@ -2008,6 +2008,19 @@
   margin-top: 40px;
 }
 
+/* Home demos: the title over the centred case, and the "Demo" label in white on the magenta ground. */
+.cases-title-center {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.cases .case-label {
+  margin-bottom: 8px;
+  color: var(--color-card);
+}
+
 /* ---------- Maintenance notice (Mantenimiento.jsx): a dark card like the others ---------- */
 .maintenance {
   max-width: 64rem;

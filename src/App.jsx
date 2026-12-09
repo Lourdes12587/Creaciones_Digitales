@@ -330,20 +330,24 @@ const DARK_ROUTES = ["/portfolio", "/agenda-online", "/servicios/desarrollo-web-
 
 const catalogPage = { web: "/servicios/desarrollo-web-ecommerce", automatizaciones: "/servicios/automatizacion-a-medida" };
 
-// schema.org Service for every card, rendered into the prerendered HTML.
-const servicesSchema = {
+// schema.org data of the business, on the home page only: the three services, without prices.
+const homeSchema = {
   "@context": "https://schema.org",
-  "@graph": serviceCatalog.flatMap((block) =>
-    block.items.map((item) => ({
-      "@type": "Service",
-      name: item.name,
-      description: item.text,
-      serviceType: block.tab,
-      url: `${SITE_URL}${catalogPage[block.id]}#${cardId(item.name)}`,
-      areaServed: { "@type": "Country", name: "España" },
-      provider: { "@type": "ProfessionalService", name: "Clarea", url: `${SITE_URL}/`, telephone: PHONE },
-    })),
-  ),
+  "@type": "ProfessionalService",
+  name: "Clarea",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/og-image.png`,
+  image: `${SITE_URL}/og-image.png`,
+  description: "Agendas online, diseño web y automatizaciones para pequeños negocios de Barcelona.",
+  telephone: PHONE,
+  email: EMAIL,
+  address: { "@type": "PostalAddress", addressLocality: "Barcelona", addressCountry: "ES" },
+  areaServed: "Barcelona",
+  sameAs: [INSTAGRAM_URL],
+  makesOffer: services.map((service) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: service.title, description: service.phrase, url: `${SITE_URL}${servicePath(service)}` },
+  })),
 };
 
 const homeFaqs = [
@@ -622,7 +626,7 @@ function App({ initialRoute }) {
           <>
             <Hero navigate={navigate} goToSection={goToSection} />
             <Services
-              schema={servicesSchema}
+              schema={homeSchema}
               summary={
                 <ServiceSummary
                   navigate={navigate}

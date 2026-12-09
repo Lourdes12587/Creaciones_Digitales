@@ -155,8 +155,9 @@ const services = [
     timeline: "5 días",
     buildDays: [5, 5],
     priceNote: AGENDA_PRICE,
-    landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
-    cta: "Quiero la agenda",
+    cta: "Ver demo",
+    // The main button opens the live demo instead of the contact form.
+    ctaUrl: AGENDA_DEMO_URL,
     slug: "agenda-automatica",
     ogImage: "/og/agenda-automatica.png",
     schemaName: "Agenda online con reservas y recordatorios automáticos",
@@ -1202,16 +1203,23 @@ function ServicePage({ service, navigate, onChooseService }) {
             {service.pageLead}
           </p>
         )}
-        <a
-          href="/#contacto"
-          onClick={(event) => {
-            event.preventDefault();
-            onChooseService(service.id);
-          }}
-          className="btn btn-accent mt-8"
-        >
-          {service.cta} <span className="arrow" aria-hidden="true">→</span>
-        </a>
+        {service.ctaUrl ? (
+          <a href={service.ctaUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent mt-8">
+            {service.cta} <span className="arrow" aria-hidden="true">→</span>
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        ) : (
+          <a
+            href="/#contacto"
+            onClick={(event) => {
+              event.preventDefault();
+              onChooseService(service.id);
+            }}
+            className="btn btn-accent mt-8"
+          >
+            {service.cta} <span className="arrow" aria-hidden="true">→</span>
+          </a>
+        )}
         {(service.priceNote || service.ctaNote) && (
           <p data-reveal style={{ "--d": 2 }} className="t-small muted mt-4 max-w-[52ch]">
             {service.priceNote || service.ctaNote}

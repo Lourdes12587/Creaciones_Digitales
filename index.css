@@ -44,11 +44,11 @@
   --color-line-dark: #2e2e2e;
   --color-text-soft: rgba(255, 255, 255, 0.72);
 
-  /* Roles used across the site. */
-  --bg: var(--color-background);
-  --surface: var(--color-muted);
-  --ink: var(--color-foreground);
-  --muted: var(--color-muted-foreground);
+  /* Roles used across the site: dark ground everywhere, with the existing dark variables. */
+  --bg: var(--color-night);
+  --surface: var(--color-surface-dark);
+  --ink: var(--color-card);
+  --muted: var(--color-text-soft);
   --accent: var(--color-primary);
   --light: var(--color-card);
 
@@ -241,9 +241,10 @@
     color: var(--light);
   }
 
+  /* Fixed colours: the roles (--ink, --bg) are already dark across the site. */
   .on-dark {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--color-night);
+    color: var(--color-card);
   }
 
   .on-dark .muted {
@@ -801,7 +802,7 @@
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.04em;
-  color: var(--bg);
+  color: var(--color-card);
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color 200ms ease;
@@ -1472,23 +1473,24 @@
 /* ---------- Footer: pink, with the name at full width ---------- */
 .site-footer {
   overflow: hidden;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  border-top: var(--line) solid var(--color-line-dark);
+  background: var(--color-night);
+  color: var(--color-card);
 }
 
 .site-footer .muted {
-  color: var(--color-on-primary);
+  color: var(--color-text-soft);
 }
 
 .site-footer :focus-visible {
-  outline-color: var(--color-on-primary);
+  outline-color: var(--color-border);
 }
 
 /* The logo on the left, above the tagline. */
 .footer-logo {
   display: block;
   height: 40px;
-  color: var(--color-on-primary);
+  color: var(--color-card);
 }
 
 .service-link {

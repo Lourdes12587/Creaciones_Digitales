@@ -619,10 +619,11 @@ function App({ initialRoute }) {
 
   const isHome = route === "/";
 
+  // dark-page: the whole site sits on the dark ground.
   return (
-    <div className="min-h-[100dvh] overflow-x-clip">
+    <div className="dark-page min-h-[100dvh] overflow-x-clip">
       <SkipLink />
-      <Nav navigate={navigate} goToSection={goToSection} isHome={isHome} dark={DARK_ROUTES.includes(route)} />
+      <Nav navigate={navigate} goToSection={goToSection} isHome={isHome} dark />
       <main id="contenido">
         {route === "/portfolio" ? (
           <PortfolioPage onChooseService={chooseService} />
@@ -1301,7 +1302,7 @@ function PortfolioPage({ onChooseService }) {
 
 function NotFoundPage({ navigate }) {
   return (
-    <section className="on-accent wrap flex min-h-[100svh] flex-col justify-center">
+    <section className="wrap flex min-h-[100svh] flex-col justify-center">
       <h1 className="t-head">Esta página no existe</h1>
       <p className="t-lead mt-6 max-w-[34ch]">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
       <a

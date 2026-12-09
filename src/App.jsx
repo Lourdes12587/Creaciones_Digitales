@@ -72,8 +72,7 @@ import shotHuellaReservarMobile from "./assets/pantallas/huella-reservar-mobile.
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
 const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41-4f6e-9a12-cd0a8e7f4b21/chat";
-// The legal notice (/aviso-legal): route, footer link and sitemap entry. Its "Última actualización" date is
-// still TODO-MARIA (set it on the day it goes live).
+// The legal notice (/aviso-legal): route, footer link and sitemap entry.
 const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
@@ -699,7 +698,7 @@ function App({ initialRoute }) {
             sections={legalNoticeSections}
             navigate={navigate}
             privacyNote={false}
-            updated="TODO-MARIA (fecha de publicación)"
+            updated="9 de diciembre de 2026"
           />
         ) : currentService ? (
           <ServicePage service={currentService} navigate={navigate} onChooseService={chooseService} />

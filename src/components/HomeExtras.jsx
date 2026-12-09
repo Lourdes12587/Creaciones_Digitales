@@ -1,27 +1,6 @@
-// Home additions: two summary cards at the top of the services section, and three blocks recovered from
+// Home additions: the three service cards at the top of the services section, and three blocks recovered from
 // the page before the redesign (commit 8c9669f): sectors, reasons and the weekly-task call to action.
 // Texts are kept word for word; only the styles follow the current design.
-
-const summaries = [
-  {
-    id: "web",
-    block: "web",
-    title: "Desarrollo web",
-    text: "Webs a medida, rápidas y fáciles de usar, pensadas para que tus clientes te escriban, reserven o compren. Sin plantillas genéricas: cada web se hace para tu negocio.",
-    items: ["Webs corporativas y landing pages", "Webs con reservas online", "Tiendas online", "Lista para aparecer en Google"],
-    cta: "Ver cómo hago tu web",
-    href: "/servicios/desarrollo-web-ecommerce",
-  },
-  {
-    id: "auto",
-    block: "automatizaciones",
-    title: "Automatizaciones",
-    text: "Conecto las herramientas que ya usas para que las tareas repetitivas se hagan solas y no se te escape ningún cliente.",
-    items: ["Agenda con recordatorios por email", "Seguimiento de clientes", "Presupuestos automáticos", "Agente de IA en WhatsApp"],
-    cta: "Ver qué puedo automatizar",
-    href: "/servicios/automatizacion-a-medida",
-  },
-];
 
 const sectors = [
   "Clínicas y estética",
@@ -43,45 +22,37 @@ const reasons = [
   ["30 días de soporte incluidos", "y documentación para que no dependas de mí."],
 ];
 
-// Clicking a card (anywhere but its button, which opens the service page) shows that category's
-// detailed cards below. The title is the real button, for keyboard and screen reader users.
-export function ServiceSummary({ navigate, activeId, onSelect }) {
+// The three services, one card each: title (H3), one line, 3 or 4 points, the "desde" price and a link
+// to the service page. cards: [{ id, title, phrase, items, fromPrice, href, cta }]; note: the add-on for all three.
+export function ServiceSummary({ navigate, cards, note }) {
   return (
-    <ul className="summary-grid">
-      {summaries.map((card, index) => (
-        <li
-          key={card.id}
-          data-reveal
-          style={{ "--d": index }}
-          onClick={(event) => {
-            if (!event.target.closest("a")) onSelect(card.block);
-          }}
-          className={`summary-card summary-${card.id}${card.block === activeId ? " is-active" : ""}`}
-        >
-          <h3 className="summary-title">
-            <button type="button" aria-expanded={card.block === activeId} aria-controls={`servicios-${card.block}`} className="summary-toggle">
-              {card.title}
-            </button>
-          </h3>
-          <p className="summary-text">{card.text}</p>
-          <ul className="catalog-includes">
-            {card.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <a
-            href={card.href}
-            onClick={(event) => {
-              event.preventDefault();
-              navigate(card.href);
-            }}
-            className={`btn summary-btn${card.id === "auto" ? " btn-accent" : ""}`}
-          >
-            {card.cta} <span className="arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="summary-grid">
+        {cards.map((card, index) => (
+          <li key={card.id} data-reveal style={{ "--d": index }} className={`summary-card summary-${card.id}`}>
+            <h3 className="summary-title">{card.title}</h3>
+            <p className="summary-text">{card.phrase}</p>
+            <ul className="catalog-includes">
+              {card.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="summary-price">{card.fromPrice}</p>
+            <a
+              href={card.href}
+              onClick={(event) => {
+                event.preventDefault();
+                navigate(card.href);
+              }}
+              className={`btn summary-btn${index === 1 ? " btn-accent" : ""}`}
+            >
+              {card.cta} <span className="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p data-reveal className="summary-note">{note}</p>
+    </>
   );
 }
 

@@ -1986,16 +1986,20 @@
   margin-top: 40px;
 }
 
-/* ---------- Home: two summary cards above the services tabs ---------- */
+/* ---------- Home: the three service cards ---------- */
 .summary-grid {
   display: grid;
   gap: 24px;
-  margin-bottom: clamp(56px, 8vw, 96px);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 1000px) {
   .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three columns: "Automatizaciones" has to fit on one line. */
+  .summary-title {
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
   }
 }
 
@@ -2003,66 +2007,28 @@
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vw, 40px);
-  border: var(--line) solid;
+  border: var(--line) solid var(--color-line-dark);
+  background: var(--color-surface-dark);
+  color: var(--color-card);
   box-shadow: 4px 4px 0 var(--color-accent);
 }
 
-.summary-web {
+/* The first service (the agenda) leads, in pink. */
+.summary-card:first-child {
   border-color: #000;
   background: var(--color-primary);
   color: #000;
 }
 
-.summary-auto {
-  border-color: var(--color-line-dark);
-  background: var(--color-surface-dark);
-  color: var(--color-card);
-}
-
 .summary-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.05;
 }
 
-.summary-auto .summary-title {
+.summary-card:not(:first-child) .summary-title {
   color: var(--color-accent);
-}
-
-/* The card picks which detailed cards are shown below: the chosen one lifts, the other stays flat. */
-.summary-card {
-  cursor: pointer;
-  transition: box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out);
-}
-
-.summary-card:not(.is-active) {
-  box-shadow: none;
-}
-
-.summary-card:not(.is-active):hover {
-  translate: -2px -2px;
-  box-shadow: 4px 4px 0 var(--color-accent);
-}
-
-.summary-card.is-active {
-  translate: -4px -4px;
-  box-shadow: 8px 8px 0 var(--color-accent);
-}
-
-/* display: grid on .catalog-grid would otherwise override the hidden attribute. */
-.catalog-grid[hidden] {
-  display: none;
-}
-
-.summary-toggle {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
 .summary-text {
@@ -2072,7 +2038,13 @@
 
 .summary-card .catalog-includes {
   margin-top: 20px;
-  margin-bottom: 32px;
+}
+
+.summary-price {
+  margin-top: 24px;
+  margin-bottom: 28px;
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
 
 .summary-card .summary-btn {
@@ -2081,14 +2053,21 @@
   border-color: #000;
 }
 
-.summary-web .summary-btn {
+.summary-card:first-child .summary-btn {
   background: #000;
   color: #fff;
 }
 
-.summary-web .summary-btn:hover {
+.summary-card:first-child .summary-btn:hover {
   background: #fff;
   color: #000;
+}
+
+/* The add-on that applies to the three services. */
+.summary-note {
+  margin-top: 32px;
+  margin-bottom: clamp(16px, 4vw, 40px);
+  color: var(--color-text-soft);
 }
 
 /* ---------- Home: sectors and reasons, recovered from the page before the redesign ---------- */

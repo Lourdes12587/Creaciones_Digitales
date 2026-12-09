@@ -6,8 +6,9 @@ import Logo from "./Logo";
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
 const links = [
-  ["Servicios", "#servicios"],
-  ["Agenda online", "/agenda-online"],
+  ["Agenda online", "/servicios/agenda-automatica"],
+  ["Diseño web", "/servicios/desarrollo-web-ecommerce"],
+  ["Automatizaciones", "/servicios/automatizacion-a-medida"],
   ["Trabajos", "#trabajos"],
   ["Proceso", "#proceso"],
   ["Contacto", "#contacto"],

@@ -12,11 +12,9 @@ const SLOGAN = ["Tu negocio,", "más claro_"];
 
 // x: which of the four lines the node sits on; y: its height on that line.
 const nodes = [
-  { label: "Desarrollo web", href: "/servicios/desarrollo-web-ecommerce", tip: "Webs rápidas pensadas para que te escriban, listas en 3 días.", x: 0, y: "24%" },
-  { label: "Agenda automática", href: "/servicios/agenda-automatica", tip: "Reserva online, confirmación al instante y recordatorio por email.", x: 1, y: "52%" },
-  { label: "Automatizaciones", href: "/servicios/automatizacion-a-medida", tip: "Conecto lo que ya usas para que trabaje solo.", x: 2, y: "34%" },
-  { label: "Tienda online", href: "/servicios/desarrollo-web-ecommerce", tip: "Catálogo, carrito, pago y envíos.", x: 3, y: "62%" },
-  { label: "Mantenimiento", href: "#servicios", tip: "Actualizaciones y mejoras cada mes.", x: 1, y: "78%" },
+  { label: "Agenda online", href: "/servicios/agenda-automatica", tip: "Tus clientes reservan solos y reciben recordatorios automáticos.", x: 0, y: "30%" },
+  { label: "Diseño web", href: "/servicios/desarrollo-web-ecommerce", tip: "Webs que explican bien lo que haces y hacen que te escriban.", x: 1, y: "52%" },
+  { label: "Automatizaciones", href: "/servicios/automatizacion-a-medida", tip: "Las tareas que repites cada semana, hechas solas.", x: 2, y: "70%" },
 ];
 
 const LINES = [0, 1, 2, 3];

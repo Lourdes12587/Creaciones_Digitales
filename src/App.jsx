@@ -80,96 +80,97 @@ const AGENDA_WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, "")}?text=${en
 // The real n8n flow behind the chat on this site.
 const FLOW_IMAGE = "/img/flujo-n8n-chatbot.png";
 
+// The three services, in this order. Prices exclude VAT ("+ IVA"). TODO-MARIA marks data still to confirm.
 const services = [
   {
-    id: "web-profesional",
-    title: "Desarrollo web",
-    short: "Web",
-    audience: "Negocios que hoy dependen de Instagram o del boca a boca",
-    promise: "Una web clara y rápida, pensada para que te escriban",
+    id: "agenda-automatica",
+    title: "Agenda online",
+    short: "Agenda online",
+    audience: "Negocios con cita previa, de 1 a 6 profesionales",
+    phrase: "Tus clientes reservan solos y reciben recordatorios automáticos.",
+    promise: "Tus clientes reservan, confirman y reciben el recordatorio sin que nadie llame",
     items: [
-      "Hasta 5 páginas con diseño y textos adaptados",
-      "Formulario y WhatsApp conectados: cada consulta te llega al momento",
-      "Preparada para Google desde el primer día",
-      "Formación para actualizarla sin depender de mí",
+      "Reservas 24 h desde el móvil",
+      "Recordatorio por email 24 horas antes",
+      "Cambiar o cancelar sin llamarte",
+      "Sincronización con Google Calendar",
+      "Sin comisiones por reserva",
     ],
-    timeline: "3 días",
-    buildDays: [3, 3],
-    amount: 500,
-    price: "Desde 500 €",
+    // The home card shows four of the five points.
+    cardItems: ["Reservas 24 h desde el móvil", "Recordatorio por email 24 horas antes", "Sincronización con Google Calendar", "Sin comisiones por reserva"],
+    extra: "Recordatorio por WhatsApp: extra con presupuesto aparte.",
+    timeline: "5 días",
+    buildDays: [5, 5],
+    amount: 250,
+    price: "250 € + 29 €/mes + IVA",
+    fromPrice: "Desde 250 € + 29 €/mes + IVA",
     offer: "Oferta de lanzamiento",
+    priceNote: AGENDA_PRICE,
+    landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
+    cta: "Quiero mi agenda online",
+    slug: "agenda-automatica",
+    image: shotHuellaReservarTablet,
+    imageAlt: "Reserva de citas en la demo de Huella Norte",
+    pageTitle: "Agenda online",
+    pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
+    metaTitle: "Agenda automática con recordatorio por email | Clarea",
+    metaDescription:
+      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes. Lanzamiento: 250 € + 29 €/mes + IVA.",
+    problem:
+      "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda online confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
+    faqs: [
+      ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la auditoría gratuita reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
+      ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita. El recordatorio por WhatsApp es un extra con presupuesto aparte."],
+      ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
+      ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra con presupuesto aparte.`],
+      ["¿Cuánto tarda en estar lista?", "Unos 5 días desde que cerramos la propuesta, con 30 días de soporte incluidos."],
+    ],
+  },
+  {
+    id: "web-profesional",
+    title: "Diseño web",
+    short: "Diseño web",
+    audience: "Negocios que hoy dependen de Instagram o del boca a boca",
+    phrase: "Webs que explican bien lo que haces y hacen que te escriban.",
+    promise: "Una web clara y rápida, pensada para que te escriban",
+    items: ["Web de negocio y landing page", "Web con reservas", "Tienda online y aplicación web", "Rediseño de tu web actual"],
+    extra: "Tienda online y aplicación web: presupuesto a medida.",
+    timeline: "Plazo: TODO-MARIA",
+    amount: 500,
+    price: "Desde 500 € + IVA",
+    fromPrice: "Desde 500 € + IVA",
+    offer: "Oferta de lanzamiento",
+    priceNote: "Desde 500 € + IVA. Tienda online y aplicación web: presupuesto a medida.",
     cta: "Quiero mi web",
     slug: "desarrollo-web-ecommerce",
     image: portfolioBlueIsland,
     imageAlt: "Web de Blue Island Boats, hecha por Clarea",
-    pageTitle: "Desarrollo web",
+    pageTitle: "Diseño web",
     metaTitle: "Desarrollo web y tiendas online | Clarea",
     metaDescription:
-      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs desde 500 €, en 3 días.",
+      "Webs rápidas y tiendas online pensadas para que te escriban y te compren, con formulario y WhatsApp conectados y listas para Google. Webs desde 500 € + IVA.",
     problem:
       "Si tu negocio vive solo en Instagram o en el boca a boca, cada persona que te busca en Google acaba en la web de otro. Una página clara, rápida y conectada a tu WhatsApp convierte esas búsquedas en consultas.",
     faqs: [
       ["¿Qué necesito tener preparado?", "Tu logo, una idea de lo que quieres contar y fotos si las tienes. El diseño y los textos están incluidos: los adaptamos juntos."],
       ["¿Podré actualizarla yo?", "Sí. Te enseño a cambiar textos, fotos y precios para que no dependas de nadie en el día a día."],
       ["¿También haces tiendas online?", "Sí: catálogo, carrito, pasarela de pago y envíos. El precio depende del número de productos y de la pasarela, así que te envío un presupuesto cerrado en 48 horas."],
-      ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes contratar el mantenimiento mensual desde 49 € al mes."],
-    ],
-  },
-  {
-    id: "agenda-automatica",
-    title: "Agenda automática",
-    short: "Agenda",
-    audience: "Clínicas, centros de estética, veterinarias y otros negocios con cita previa",
-    promise: "Tus clientes reservan, confirman y reciben el recordatorio sin que nadie llame",
-    items: [
-      "Confirmación al instante al reservar",
-      "Recordatorio por email 24 horas antes",
-      "Cambio o cancelación desde el email, sin llamarte",
-      "Encuesta tras la cita y petición de reseña en Google",
-      "Recordatorio por WhatsApp, como extra opcional",
-    ],
-    timeline: "5 días",
-    buildDays: [5, 5],
-    amount: 250,
-    price: "250 € + 29 €/mes",
-    offer: "Oferta de lanzamiento",
-    priceNote: AGENDA_PRICE,
-    landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
-    cta: "Quiero la agenda",
-    slug: "agenda-automatica",
-    image: shotHuellaReservarTablet,
-    imageAlt: "Reserva de citas en la demo de Huella Norte",
-    pageTitle: "Agenda automática",
-    pageLead: "Con recordatorio por email 24 horas antes de cada cita.",
-    metaTitle: "Agenda automática con recordatorio por email | Clarea",
-    metaDescription:
-      "Tus clientes reservan online, reciben la confirmación al instante y un recordatorio por email 24 horas antes. Lanzamiento: 250 € + 29 €/mes (sin IVA).",
-    problem:
-      "Cada cita que se olvida es un hueco que no se cobra, y cada llamada para confirmar es tiempo que no dedicas a tus clientes. La agenda automática confirma y recuerda cada cita, y el cliente puede cambiarla o cancelarla desde el email sin que nadie tenga que coger el teléfono.",
-    faqs: [
-      ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la auditoría gratuita reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
-      ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita. El recordatorio por WhatsApp es un extra opcional."],
-      ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
-      ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra opcional con presupuesto aparte.`],
-      ["¿Cuánto tarda en estar lista?", "Unos 5 días desde que cerramos la propuesta, con 30 días de soporte incluidos."],
+      ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes contratar mantenimiento y mejoras desde 49 €/mes + IVA."],
     ],
   },
   {
     id: "automatizaciones",
-    title: "Automatización a medida",
-    short: "Automatización",
+    title: "Automatizaciones",
+    short: "Automatizaciones",
     audience: "Equipos que copian datos entre herramientas o repiten los mismos correos",
+    phrase: "Las tareas que repites cada semana, hechas solas.",
     promise: "Convierto la tarea que más horas os quita en un flujo que funciona solo",
-    items: [
-      "Análisis de cómo trabajáis hoy",
-      "Conexión entre lo que ya usáis: correo, hojas de cálculo, CRM, WhatsApp",
-      "Pruebas y documentación",
-      "30 días de soporte incluidos",
-    ],
+    items: ["Seguimiento de clientes y presupuestos automáticos", "Reseñas en Google, cobros y facturación", "Agente de IA en WhatsApp y recepcionista telefónica con IA", "Informes y procesos a medida"],
     timeline: "1 o 2 semanas",
     buildDays: [5, 10],
     amount: 390,
-    price: "Desde 390 €",
+    price: "Desde 390 € + IVA",
+    fromPrice: "Desde 390 € + IVA",
     offer: "Oferta de lanzamiento",
     cta: "Quiero automatizar",
     slug: "automatizacion-a-medida",
@@ -179,40 +180,43 @@ const services = [
     pageLead: "Flujos con n8n que conectan correo, hojas de cálculo, CRM y WhatsApp.",
     metaTitle: "Automatización de procesos con n8n | Clarea",
     metaDescription:
-      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte. Desde 390 €.",
+      "Convierto tareas repetitivas en flujos automáticos que conectan correo, hojas de cálculo, CRM y WhatsApp. Con pruebas, documentación y 30 días de soporte. Desde 390 € + IVA.",
     problem:
       "Copiar datos de un sitio a otro, mandar los mismos correos o pasar pedidos a una hoja de cálculo se come horas cada semana. Una automatización hace ese trabajo sola, sin errores y a cualquier hora.",
     faqs: [
       ["¿Por dónde empezamos?", "Por la tarea que más horas os quita. En la auditoría gratuita de 30 minutos detectamos las tres que más compensa automatizar."],
-      ["¿Qué pasa si algo deja de funcionar?", "Entrego cada flujo probado y documentado, con 30 días de soporte. Después puedes contratar el mantenimiento mensual desde 49 € al mes."],
+      ["¿Qué pasa si algo deja de funcionar?", "Entrego cada flujo probado y documentado, con 30 días de soporte. Después puedes contratar mantenimiento y mejoras desde 49 €/mes + IVA."],
     ],
   },
 ];
 
+// Not a service of its own: an add-on for all three.
+const MAINTENANCE = "Mantenimiento y mejoras desde 49 €/mes + IVA.";
 
-// The home services section: two tabs of cards, no prices, every card with its delivery time.
+
+// The detailed cards of each service page (web and automations), every card with its delivery time.
 const serviceCatalog = [
   {
     id: "web",
-    tab: "Desarrollo web",
+    tab: "Diseño web",
     intro: "Webs rápidas, claras y pensadas para una sola cosa: que te escriban, reserven o compren.",
     page: "/servicios/desarrollo-web-ecommerce",
-    pageLabel: "Todo sobre desarrollo web",
+    pageLabel: "Todo sobre diseño web",
     items: [
       {
-        name: "Web que capta clientes",
+        name: "Web de negocio",
         featured: true,
         hook: "Tu negocio, listo para recibir clientes",
         text: "Una web corporativa con tus servicios, quién eres y una forma clara de contactarte. Cada consulta te llega al momento por correo o WhatsApp.",
         includes: ["Hasta 5 páginas con diseño y textos adaptados a tu negocio", "Formulario y WhatsApp conectados", "Preparada para Google desde el primer día", "Formación para actualizarla tú"],
-        time: "3 días",
+        time: "TODO-MARIA",
       },
       {
         name: "Landing page",
         hook: "Una página, una acción: escribirte",
         text: "Para una campaña, un servicio o un anuncio. Todo el contenido empuja hacia un solo objetivo, sin distracciones.",
         includes: ["Estructura pensada para convertir", "Llamada a la acción visible en cada pantalla", "Conexión con formulario, WhatsApp o agenda", "Lista para campañas de Google y redes sociales"],
-        time: "3 días",
+        time: "TODO-MARIA",
       },
       {
         name: "Web con reservas",
@@ -230,25 +234,11 @@ const serviceCatalog = [
         time: "a medida, presupuesto en 48 h",
       },
       {
-        name: "Portafolio y micrositio",
-        hook: "Tu trabajo, presentado como merece",
-        text: "Para creativos, profesionales, eventos o lanzamientos de producto. Una web que muestra lo que haces y convierte visitas en contactos.",
-        includes: ["Galería o presentación visual del trabajo", "Formulario de contacto o solicitud de presupuesto", "Diseño adaptado a móvil", "Optimizada para cargar rápido"],
-        time: "3 días",
-      },
-      {
         name: "Rediseño de web",
         hook: "Tu web actual, pero que funcione",
         text: "Si tu web ya existe pero no genera consultas, la reviso, la ordeno y la convierto en una herramienta de captación.",
         includes: ["Análisis de lo que hoy frena las consultas", "Nuevo diseño y textos más claros", "Conexión con WhatsApp, formularios y agenda", "Mejoras de velocidad y posicionamiento"],
-        time: "3–7 días",
-      },
-      {
-        name: "Blog y posicionamiento en Google",
-        hook: "Que te encuentren cuando te buscan",
-        text: "Contenido y estructura para aparecer en Google y en los buscadores con IA, como ChatGPT, en búsquedas de tu zona y de tu servicio.",
-        includes: ["Blog fácil de mantener", "SEO local: Google Business Profile y páginas por zona", "Optimización para buscadores con IA", "Medición de visitas y consultas"],
-        time: "a medida, presupuesto en 48 h",
+        time: "TODO-MARIA",
       },
       {
         name: "Aplicación web",
@@ -273,14 +263,6 @@ const serviceCatalog = [
         text: "Un asistente con inteligencia artificial que responde en WhatsApp e Instagram como lo harías tú: informa servicios, horarios y disponibilidad, agenda y te pasa solo las conversaciones importantes.",
         includes: ["Entrenado con la información de tu negocio", "Conectado a tu agenda, catálogo o stock", "Derivación a una persona cuando hace falta", "Resumen de conversaciones y contactos nuevos"],
         time: "1–2 semanas",
-      },
-      {
-        name: "Agenda automática con recordatorios",
-        hook: "Menos olvidos, más citas cumplidas",
-        text: "Reservas con confirmación al instante y un recordatorio por email 24 horas antes. Si alguien cancela, el hueco queda libre para otro cliente. WhatsApp, como extra opcional.",
-        includes: ["Reserva online 24/7", "Recordatorio con opción de cambiar o cancelar", "Cambio o cancelación desde el email, sin llamarte", "Avisos a ti y a tu equipo"],
-        time: "5 días",
-        page: "/servicios/agenda-automatica",
       },
       {
         name: "Captación y seguimiento de clientes",
@@ -318,13 +300,6 @@ const serviceCatalog = [
         time: "1–2 semanas",
       },
       {
-        name: "Documentos y datos sin copiar a mano",
-        hook: "Lo que hoy copias, se carga solo",
-        text: "Facturas, pedidos, formularios o fichas de clientes que la IA lee, ordena y pasa a tus hojas de cálculo o sistemas.",
-        includes: ["Lectura automática de PDF, correos e imágenes", "Datos ordenados en tu hoja de cálculo o CRM", "Datos que pasan de una herramienta a otra solos", "Alertas cuando falta información"],
-        time: "1–2 semanas",
-      },
-      {
         name: "Informes automáticos",
         hook: "Tus números, sin hacer planillas",
         text: "Un resumen semanal por correo o WhatsApp con consultas, reservas, ventas y lo que necesita tu atención.",
@@ -337,13 +312,6 @@ const serviceCatalog = [
         text: "Para tareas propias de tu negocio que no encajan en un servicio estándar. Analizo cómo trabajas y construyo el flujo exacto.",
         includes: ["Análisis del proceso actual", "Automatización conectada a tus herramientas", "Pruebas antes de ponerlo en marcha", "Documentación para tu equipo"],
         time: "1–2 semanas",
-      },
-      {
-        name: "Mantenimiento y mejoras",
-        hook: "Funciona hoy y sigue funcionando",
-        text: "Vigilo tus automatizaciones y tu web, aplico actualizaciones y hago mejoras cada mes para que nada se rompa sin que te enteres.",
-        includes: ["Monitoreo de automatizaciones y web", "Actualizaciones y copias de seguridad", "Horas de mejoras cada mes", "Soporte por WhatsApp"],
-        time: "cada mes",
       },
     ],
   },
@@ -382,9 +350,9 @@ const servicesSchema = {
 };
 
 const homeFaqs = [
-  ["¿Cuánto cuesta?", `La web empieza en 500 € y la automatización a medida, en 390 €. La agenda automática: ${AGENDA_PRICE.charAt(0).toLowerCase()}${AGENDA_PRICE.slice(1)} Tras la auditoría gratuita te envío un presupuesto cerrado en 48 horas.`],
-  ["¿Cuánto tarda?", "Una web, unos 3 días; la agenda automática, 5 días; una automatización a medida, 1 o 2 semanas."],
-  ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes seguir con el mantenimiento mensual desde 49 € al mes o continuar por tu cuenta con la documentación."],
+  ["¿Cuánto cuesta?", `La agenda online: ${AGENDA_PRICE.charAt(0).toLowerCase()}${AGENDA_PRICE.slice(1)} El diseño web empieza en 500 € + IVA (tienda online y aplicación web, con presupuesto a medida) y las automatizaciones, en 390 € + IVA. Tras la auditoría gratuita te envío un presupuesto cerrado en 48 horas.`],
+  ["¿Cuánto tarda?", "La agenda online, unos 5 días; una web, TODO-MARIA; una automatización, 1 o 2 semanas."],
+  ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después puedes seguir con mantenimiento y mejoras desde 49 €/mes + IVA o continuar por tu cuenta con la documentación."],
   ["¿Tengo que cambiar mis herramientas?", "No necesariamente. Primero reviso lo que ya usas y conecto el sistema con WhatsApp, correo, formularios, hojas de cálculo o CRM cuando sea posible."],
   ["¿Puedo empezar con algo pequeño?", "Sí. La mejor entrada suele ser una agenda, un formulario conectado o un seguimiento automático que resuelva una tarea muy concreta."],
   ["¿Podré actualizar la web yo?", "Sí. Te enseño a cambiar textos, fotos y precios para que no dependas de nadie en el día a día."],
@@ -651,8 +619,13 @@ function App({ initialRoute }) {
             <Hero navigate={navigate} goToSection={goToSection} />
             <Services
               schema={servicesSchema}
-              catalog={serviceCatalog}
-              summary={({ activeId, onSelect }) => <ServiceSummary navigate={navigate} activeId={activeId} onSelect={onSelect} />}
+              summary={
+                <ServiceSummary
+                  navigate={navigate}
+                  note={MAINTENANCE}
+                  cards={services.map((service) => ({ ...service, items: service.cardItems || service.items, href: servicePath(service) }))}
+                />
+              }
             >
               <SectorsAndReasons />
             </Services>
@@ -977,13 +950,10 @@ function Contact({ selectedService, onServiceChange, navigate }) {
             Servicio <span className="muted font-normal">(opcional)</span>
             <select name="servicio" value={selectedService} onChange={(event) => onServiceChange(event.target.value)} className="field cursor-pointer">
               <option value="">Elige un servicio</option>
-              <option value="web-profesional">Desarrollo web</option>
-              <option value="agenda-automatica">Agenda automática</option>
-              <option value="automatizaciones">Automatización a medida</option>
-              <option value="app-web">Aplicación a medida</option>
-              <option value="mantenimiento">Mantenimiento mensual</option>
-              <option value="agente-ia">Agente de IA</option>
-              <option value="otro">Otro / no estoy seguro</option>
+              <option value="agenda-automatica">Agenda online</option>
+              <option value="web-profesional">Diseño web</option>
+              <option value="automatizaciones">Automatizaciones</option>
+              <option value="no-lo-se">No lo sé todavía</option>
             </select>
           </label>
           <label className={`${labelClass} sm:col-span-2`}>
@@ -1140,7 +1110,7 @@ function ServicePage({ service, navigate, onChooseService }) {
           }}
           className="btn btn-accent mt-8"
         >
-          {service.cta} · {service.price.toLowerCase()} <span className="arrow" aria-hidden="true">→</span>
+          {service.cta} · {service.price.charAt(0).toLowerCase() + service.price.slice(1)} <span className="arrow" aria-hidden="true">→</span>
         </a>
         {service.priceNote && (
           <p data-reveal style={{ "--d": 2 }} className="t-small muted mt-4 max-w-[52ch]">
@@ -1439,10 +1409,9 @@ function Footer({ navigate, goToSection }) {
     {
       title: "Servicios",
       links: [
-        ["Desarrollo web", "/servicios/desarrollo-web-ecommerce"],
-        ["Agenda automática", "/servicios/agenda-automatica"],
+        ["Agenda online", "/servicios/agenda-automatica"],
+        ["Diseño web", "/servicios/desarrollo-web-ecommerce"],
         ["Automatizaciones", "/servicios/automatizacion-a-medida"],
-        ["Mantenimiento", "#servicios"],
       ],
     },
     {
@@ -1467,7 +1436,7 @@ function Footer({ navigate, goToSection }) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto] lg:gap-x-16">
           <div className="col-span-2 max-w-sm sm:col-span-3 lg:col-span-1">
             <Logo className="footer-logo" />
-            <p className="muted mt-3">Desarrollo web y automatizaciones para tu negocio de Barcelona.</p>
+            <p className="muted mt-3">Agendas online, webs y automatizaciones para tu negocio de Barcelona.</p>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link muted mt-4 inline-flex min-h-[44px] items-center gap-2 no-underline hover:underline">
               <Instagram size={17} strokeWidth={2} className="shrink-0" aria-hidden="true" />
               @holaclarea

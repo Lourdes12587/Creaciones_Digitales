@@ -15,7 +15,7 @@ const steps = [
     label: "Paso 2",
     lead: "Después, te envío un precio cerrado en 48 horas.",
     you: ["Tú", "¿Cuánto costaría la agenda con recordatorios?"],
-    me: ["Propuesta", "Agenda automática, lista en 5 días, con 30 días de soporte incluidos."],
+    me: ["Propuesta", "Agenda online, lista en 5 días, con 30 días de soporte incluidos."],
   },
   {
     label: "Paso 3",

@@ -10,6 +10,7 @@ import Cases from "./components/Cases";
 import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
 import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
+import AgendaDetails from "./components/AgendaDetails";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
 import portfolioBlueIslandTablet from "./assets/portfolio-blue-island-tablet.webp";
@@ -168,6 +169,8 @@ const services = [
       ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
       ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra opcional con presupuesto aparte.`],
       ["¿Cuánto tarda en estar lista?", "Unos 5 días desde que cerramos la propuesta, con 30 días de soporte incluidos."],
+      // The same answers as on /agenda-online.
+      ...agendaFaqs.filter(([question]) => ["¿Uso mi Google Calendar?", "¿Puedo bloquear vacaciones?", "¿Cobráis comisión?"].includes(question)),
     ],
   },
   {
@@ -1188,6 +1191,7 @@ function ServicePage({ service, navigate, onChooseService }) {
       </section>
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
+      {service.id === "agenda-automatica" && <AgendaDetails navigate={navigate} />}
 
       <Faq items={service.faqs} title={service.faqTitle} id="preguntas-servicio" />
 

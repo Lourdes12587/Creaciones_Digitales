@@ -26,6 +26,10 @@ const steps = [
   ["La cita aparece en tu Google Calendar", "En la agenda del profesional que la atiende, sin que copies nada."],
 ];
 
+// Also used by /servicios/agenda-automatica (AgendaDetails).
+export const agendaFeatures = features;
+export const agendaSteps = steps;
+
 export const agendaFaqs = [
   [
     "¿Para qué negocios sirve?",

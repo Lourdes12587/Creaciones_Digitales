@@ -72,8 +72,8 @@ import shotHuellaReservarMobile from "./assets/pantallas/huella-reservar-mobile.
 const N8N_WEBHOOK_URL = "https://n8n.creaciones-digitales.com/webhook/formularion8n";
 // Production URL of the n8n "Chat Trigger" node. The chat widget stays off while this is empty.
 const N8N_CHAT_URL = "https://n8n.creaciones-digitales.com/webhook/5c3d9e2a-7b41-4f6e-9a12-cd0a8e7f4b21/chat";
-// The legal notice (/aviso-legal): route, footer link and sitemap entry. Its NIF and address are still
-// TODO-MARIA (the address, see legalNoticeSections).
+// The legal notice (/aviso-legal): route, footer link and sitemap entry. Its "Última actualización" date is
+// still TODO-MARIA (set it on the day it goes live).
 const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
@@ -699,10 +699,10 @@ function App({ initialRoute }) {
         ) : SHOW_LEGAL_NOTICE && route === "/aviso-legal" ? (
           <LegalPage
             title="Aviso legal"
-            intro="Quién está detrás de esta web y en qué condiciones puedes usarla, como pide la Ley de Servicios de la Sociedad de la Información (LSSI-CE)."
             sections={legalNoticeSections}
             navigate={navigate}
-            updated="diciembre de 2026"
+            privacyNote={false}
+            updated="TODO-MARIA (fecha de publicación)"
           />
         ) : currentService ? (
           <ServicePage service={currentService} navigate={navigate} onChooseService={chooseService} />
@@ -1467,57 +1467,85 @@ const privacySections = [
   ],
 ];
 
-// Legal notice required by the LSSI-CE (art. 10). TODO-MARIA marks data only the owner can provide.
-// Revisar con gestoría: titular, NIF, domicilio y el resto del texto antes de darlo por definitivo.
+// Legal notice required by the LSSI-CE (art. 10), with the owner's own text.
+// Revisar con gestoría antes de darlo por definitivo.
+// A section's content is a string (one paragraph) or a function of navigate that returns JSX.
 const legalNoticeSections = [
   [
-    "Titular de la web",
-    `Esta web (${SITE_HOST}) pertenece a María de Lourdes Ortiz Ubeda, que presta sus servicios con el nombre comercial Clarea.`,
-  ],
-  ["NIE", "Z1280486N"],
-  ["Domicilio a efectos de notificaciones", "TODO-MARIA, Barcelona (España)."],
-  ["Contacto", `Correo electrónico: ${EMAIL}. Teléfono y WhatsApp: ${PHONE}.`],
-  [
-    "Objeto de la web",
-    "Dar a conocer los servicios de Clarea (agendas online, diseño web y automatizaciones para negocios) y facilitar el contacto con quien quiera contratarlos.",
-  ],
-  [
-    "Condiciones de uso",
-    "Al navegar por esta web aceptas usarla de forma lícita y no dañar su funcionamiento ni el de los sistemas que la sostienen. La información que contiene es orientativa: los precios, plazos y condiciones de cada encargo se fijan en el presupuesto que te envío por escrito.",
-  ],
-  [
-    "Propiedad intelectual e industrial",
-    "Los textos, el diseño, el código, el logotipo y la marca Clarea pertenecen a su titular y no se pueden copiar, distribuir ni modificar sin permiso por escrito. Las capturas de los proyectos del portfolio se muestran como ejemplo del trabajo realizado; los nombres y marcas de esos proyectos pertenecen a sus respectivos titulares.",
-  ],
-  [
-    "Enlaces a otras webs",
-    "Esta web enlaza a servicios externos, como Instagram o las webs del portfolio. No me hago responsable de su contenido ni de sus políticas, que puedes consultar en cada uno de ellos.",
+    "1. Datos identificativos",
+    () => (
+      <>
+        <p>
+          En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio
+          web, {SITE_HOST}, es titularidad de:
+        </p>
+        <ul className="legal-list mt-3">
+          <li>Titular: María de Lourdes Ortiz Ubeda</li>
+          <li>Nombre comercial: Clarea</li>
+          <li>NIE: Z1280486N</li>
+          <li>Domicilio: Carrer de Sant Antoni Maria Claret, 33, 2º 2ª, 08025 Barcelona</li>
+          <li>
+            Correo electrónico: <a href={`mailto:${EMAIL}`} className="link">{EMAIL}</a>
+          </li>
+          <li>Teléfono: {PHONE}</li>
+        </ul>
+      </>
+    ),
   ],
   [
-    "Responsabilidad",
-    "Reviso que la información de esta web sea correcta y esté actualizada, pero no puedo garantizar que no contenga errores ni que esté disponible en todo momento. Si ves algo incorrecto, escríbeme y lo corrijo.",
+    "2. Objeto",
+    "Este sitio web informa sobre los servicios de diseño web, agendas online y automatización de procesos que ofrece Clarea, y permite contactar con su titular.",
   ],
   [
-    "Legislación aplicable",
-    "Este aviso legal se rige por la legislación española, en especial por la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE). Para cualquier controversia, serán competentes los juzgados y tribunales que correspondan según la ley; si actúas como consumidor, los de tu domicilio.",
+    "3. Condiciones de uso",
+    "El acceso a este sitio web es gratuito y supone la aceptación de este aviso legal. La persona usuaria se compromete a hacer un uso adecuado de los contenidos y a no utilizarlos para actividades ilícitas o contrarias a la buena fe.",
   ],
+  [
+    "4. Propiedad intelectual e industrial",
+    "Los textos, diseños, imágenes, código y demás contenidos de este sitio web son titularidad de María de Lourdes Ortiz Ubeda o se usan con autorización. Queda prohibida su reproducción, distribución o transformación sin autorización expresa. Los proyectos mostrados en el portfolio son demostraciones creadas por la titular.",
+  ],
+  [
+    "5. Responsabilidad",
+    "La titular no se hace responsable de los daños derivados del uso de este sitio web ni de interrupciones técnicas ajenas a su control. Los enlaces a sitios de terceros se ofrecen solo a título informativo, y la titular no se responsabiliza de su contenido.",
+  ],
+  [
+    "6. Protección de datos",
+    (navigate) => (
+      <p>
+        El tratamiento de los datos personales que se facilitan a través de este sitio web se rige por la{" "}
+        <a
+          href="/privacidad"
+          onClick={(event) => {
+            event.preventDefault();
+            navigate("/privacidad");
+          }}
+          className="link"
+        >
+          Política de privacidad
+        </a>
+        .
+      </p>
+    ),
+  ],
+  ["7. Legislación aplicable", "Este aviso legal se rige por la legislación española."],
 ];
 
-function LegalPage({ title, intro, sections, navigate, updated = "octubre de 2026" }) {
+// privacyNote: the closing line that links to the privacy policy (off when a section already links to it).
+function LegalPage({ title, intro, sections, navigate, updated = "octubre de 2026", privacyNote = true }) {
   return (
     <section className="wrap pb-[var(--section)] pt-36">
       <div className="max-w-[68ch]">
         <h1 className="t-head">{title}</h1>
-        <p className="t-lead mt-6">{intro}</p>
+        {intro && <p className="t-lead mt-6">{intro}</p>}
         <div className="mt-14 grid gap-10">
           {sections.map(([heading, text]) => (
             <div key={heading}>
               <h2 className="font-medium">{heading}</h2>
-              <p className="mt-2">{text}</p>
+              {typeof text === "function" ? <div className="mt-2">{text(navigate)}</div> : <p className="mt-2">{text}</p>}
             </div>
           ))}
         </div>
-        {navigate && (
+        {navigate && privacyNote && (
           <p className="mt-12">
             Para saber cómo trato los datos que me envías, consulta la{" "}
             <a

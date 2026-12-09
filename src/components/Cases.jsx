@@ -38,7 +38,8 @@ export default function Cases({ projects, navigate, Showcase, children }) {
 
   return (
     <section id="trabajos" aria-labelledby="trabajos-title" className="cases section wrap">
-      <h2 id="trabajos-title" data-reveal className="cases-title cases-title-center">
+      {/* The heading stays for screen readers and search engines; it is not shown. */}
+      <h2 id="trabajos-title" className="sr-only">
         Demos que puedes probar
       </h2>
 

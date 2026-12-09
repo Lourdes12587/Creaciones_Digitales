@@ -2008,17 +2008,18 @@
   margin-top: 40px;
 }
 
-/* Home demos: the title over the centred case, and the "Demo" label in white on the magenta ground. */
-.cases-title-center {
-  width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  margin-bottom: clamp(32px, 5vw, 56px);
-}
-
+/* Home demos: the "Demo" label in white on the magenta ground. */
 .cases .case-label {
   margin-bottom: 8px;
   color: var(--color-card);
+}
+
+/* Aviso legal: the owner's details as a plain list with the site's dash marker. */
+.legal-list {
+  display: grid;
+  gap: 4px;
+  padding-left: 1.25em;
+  list-style: "– ";
 }
 
 /* ---------- Maintenance notice (Mantenimiento.jsx): a dark card like the others ---------- */

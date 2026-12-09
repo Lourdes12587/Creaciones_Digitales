@@ -11,6 +11,7 @@ import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
 import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
 import AgendaDetails from "./components/AgendaDetails";
+import { imageSize } from "./imageSizes";
 import Mantenimiento from "./components/Mantenimiento";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
@@ -117,6 +118,9 @@ const services = [
     cta: "Pide tu presupuesto",
     ctaNote: QUOTE_NOTE,
     slug: "desarrollo-web-ecommerce",
+    ogImage: "/og/desarrollo-web.png",
+    schemaName: "Diseño web para pequeños negocios",
+    schemaDescription: "Webs de negocio y landing pages, webs con reservas, tiendas online y rediseños para pequeños negocios de Barcelona. Incluye 30 días de soporte tras la entrega y, si quieres, mantenimiento mensual: actualizaciones, copias de seguridad, vigilancia de la web y cambios de textos y fotos.",
     image: portfolioBlueIsland,
     imageAlt: "Web de Blue Island Boats, hecha por Clarea",
     pageTitle: "Desarrollo web",
@@ -154,6 +158,9 @@ const services = [
     landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
     cta: "Quiero la agenda",
     slug: "agenda-automatica",
+    ogImage: "/og/agenda-automatica.png",
+    schemaName: "Agenda online con reservas y recordatorios automáticos",
+    schemaDescription: "Agenda online para negocios con cita: reservas 24 h, confirmación y recordatorio por email 24 horas antes, cambio o cancelación sin llamar y cada cita en Google Calendar. El mantenimiento está incluido en la cuota mensual: alojamiento, recordatorios, copias de seguridad y ajustes.",
     image: shotHuellaReservarTablet,
     imageAlt: "Reserva de citas en la demo de Huella Norte",
     pageTitle: "Agenda online con reservas y recordatorios automáticos",
@@ -191,6 +198,9 @@ const services = [
     cta: "Pide tu presupuesto",
     ctaNote: QUOTE_NOTE,
     slug: "automatizacion-a-medida",
+    ogImage: "/og/automatizaciones.png",
+    schemaName: "Automatizaciones para pequeños negocios",
+    schemaDescription: "Automatizaciones con n8n para pequeños negocios de Barcelona: seguimiento de clientes, presupuestos automáticos, reseñas en Google y agente de IA en WhatsApp. Incluye 30 días de soporte y, si quieres, mantenimiento mensual para vigilar y ajustar los flujos.",
     image: FLOW_IMAGE,
     imageAlt: "Flujo de n8n del chat de esta web: mensaje recibido, agente de IA, memoria y hoja de preguntas frecuentes",
     pageTitle: "Automatizaciones",
@@ -382,26 +392,49 @@ function cardId(name) {
 }
 
 // Where each catalog block is explained in detail: the service page of its category.
-// Pages shown on a black ground, with no white anywhere.
-const DARK_ROUTES = ["/portfolio", "/agenda-online", "/servicios/desarrollo-web-ecommerce", "/servicios/automatizacion-a-medida"];
-
 const catalogPage = { web: "/servicios/desarrollo-web-ecommerce", automatizaciones: "/servicios/automatizacion-a-medida" };
 
-// schema.org Service for every card, rendered into the prerendered HTML.
-const servicesSchema = {
+// JSON-LD for search engines, rendered into the prerendered HTML of its page.
+function JsonLd({ data }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
+const provider = { "@type": "ProfessionalService", name: "Clarea", url: `${SITE_URL}/`, telephone: PHONE };
+const barcelona = { "@type": "City", name: "Barcelona" };
+
+// Home page: the business and its three services (no prices).
+const homeSchema = {
   "@context": "https://schema.org",
-  "@graph": serviceCatalog.flatMap((block) =>
-    block.items.map((item) => ({
-      "@type": "Service",
-      name: item.name,
-      description: item.text,
-      serviceType: block.tab,
-      url: `${SITE_URL}${catalogPage[block.id]}#${cardId(item.name)}`,
-      areaServed: { "@type": "Country", name: "España" },
-      provider: { "@type": "ProfessionalService", name: "Clarea", url: `${SITE_URL}/`, telephone: PHONE },
-    })),
-  ),
+  "@type": "ProfessionalService",
+  name: "Clarea",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/og-image.png`,
+  image: `${SITE_URL}/og/home.png`,
+  description: "Agendas online, diseño web y automatizaciones para pequeños negocios con cita en Barcelona.",
+  telephone: PHONE,
+  email: EMAIL,
+  address: { "@type": "PostalAddress", addressLocality: "Barcelona", addressCountry: "ES" },
+  areaServed: barcelona,
+  sameAs: ["https://www.instagram.com/holaclarea/"],
+  makesOffer: [
+    ["Agenda online", "/servicios/agenda-automatica"],
+    ["Diseño web", "/servicios/desarrollo-web-ecommerce"],
+    ["Automatizaciones", "/servicios/automatizacion-a-medida"],
+  ].map(([name, path]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url: `${SITE_URL}${path}` } })),
 };
+
+// Each service page: one Service, its description mentioning the maintenance.
+function serviceSchema(service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.schemaName,
+    description: service.schemaDescription,
+    url: `${SITE_URL}${servicePath(service)}`,
+    provider,
+    areaServed: barcelona,
+  };
+}
 
 const homeFaqs = [
   ["¿Cuánto cuesta?", COST_ANSWER],
@@ -545,29 +578,34 @@ export const SITE_PAGES = [
   {
     route: "/",
     title: "Agenda online, webs y automatizaciones en Barcelona | Clarea",
+    ogImage: "/og/home.png",
     description:
       "Agendas online, webs y automatizaciones para pequeños negocios con cita en Barcelona. Cuéntame qué repites cada semana y te preparo un presupuesto en 48 h.",
   },
-  ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription })),
+  ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription, ogImage: service.ogImage })),
   {
     route: "/agenda-online",
     title: "Agenda online para peluquerías caninas y veterinarias | Clarea",
+    ogImage: "/og/agenda-online.png",
     description:
       "Agenda online para peluquerías caninas y veterinarias de Barcelona: reservas 24 h, recordatorio por email y Google Calendar al día. Prueba la demo ahora.",
   },
   {
     route: "/portfolio",
     title: "Portfolio de webs y agendas online | Clarea",
+    ogImage: "/og/portfolio.png",
     description: "Portfolio de Clarea, estudio de Barcelona: webs, tiendas online y agendas online para pequeños negocios. Mira los proyectos y pide el tuyo sin compromiso.",
   },
   {
     route: "/privacidad",
     title: "Política de privacidad | Clarea",
+    ogImage: "/og/legal.png",
     description: "Cómo trata Clarea los datos que envías a través del formulario de contacto, WhatsApp o correo.",
   },
   {
     route: "/cookies",
     title: "Política de cookies | Clarea",
+    ogImage: "/og/legal.png",
     description: `Qué cookies usa ${SITE_HOST}: ninguna. Las visitas se miden sin cookies y sin identificar a nadie.`,
   },
   // Hidden until the owner's details (name, NIF, address) are filled in: see SHOW_LEGAL_NOTICE.
@@ -576,6 +614,7 @@ export const SITE_PAGES = [
         {
           route: "/aviso-legal",
           title: "Aviso legal | Clarea",
+          ogImage: "/og/legal.png",
           description: "Aviso legal de Clarea, estudio de Barcelona de agendas online, webs y automatizaciones: titular, contacto, condiciones de uso y legislación aplicable.",
         },
       ]
@@ -679,7 +718,7 @@ function App({ initialRoute }) {
           <>
             <Hero navigate={navigate} goToSection={goToSection} />
             <Services
-              schema={servicesSchema}
+              schema={homeSchema}
               summary={<ServiceSummary navigate={navigate} />}
             >
               <SectorsAndReasons />
@@ -815,6 +854,7 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
               <img
                 key={caption}
                 src={src}
+                {...imageSize(src)}
                 alt={describe(caption, "ordenador")}
                 aria-hidden={index !== screen}
                 loading={index === 0 ? loading : "lazy"}
@@ -850,6 +890,7 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
                 <img
                   key={caption}
                   src={tablet || project.tablet}
+                  {...imageSize(tablet || project.tablet)}
                   alt={describe(caption, "tablet")}
                   aria-hidden={index !== screen}
                   loading={index === 0 ? loading : "lazy"}
@@ -864,6 +905,7 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
                 <img
                   key={caption}
                   src={mobile || project.mobile}
+                  {...imageSize(mobile || project.mobile)}
                   alt={describe(caption, "móvil")}
                   aria-hidden={index !== screen}
                   loading={index === 0 ? loading : "lazy"}
@@ -1131,7 +1173,8 @@ function ServicePage({ service, navigate, onChooseService }) {
   const catalog = serviceCatalog.find((block) => catalogPage[block.id] === servicePath(service));
 
   return (
-    <div className={DARK_ROUTES.includes(servicePath(service)) ? "dark-page" : undefined}>
+    <div>
+      <JsonLd data={serviceSchema(service)} />
       <section className="wrap pb-[var(--section)] pt-36">
         <nav aria-label="Ruta" className="t-small muted">
           <a
@@ -1352,6 +1395,29 @@ function NotFoundPage({ navigate }) {
       >
         Volver al inicio <span className="arrow" aria-hidden="true">→</span>
       </a>
+      <nav aria-label="Servicios" className="mt-12">
+        <p className="muted">O mira mis servicios:</p>
+        <ul className="mt-4 grid gap-3">
+          {[
+            ["Agenda online con reservas y recordatorios", "/servicios/agenda-automatica"],
+            ["Diseño web para pequeños negocios", "/servicios/desarrollo-web-ecommerce"],
+            ["Automatizaciones para tu negocio", "/servicios/automatizacion-a-medida"],
+          ].map(([label, href]) => (
+            <li key={href}>
+              <a
+                href={href}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigate(href);
+                }}
+                className="link t-lead"
+              >
+                {label} <span className="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }

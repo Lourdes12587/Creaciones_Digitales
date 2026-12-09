@@ -53,7 +53,7 @@ export default function Cases({ projects, navigate, Showcase, children }) {
               </h3>
               <div className="case-stage">
                 <div className="case-preview">
-                  <Showcase project={project} eager={active === 0} active />
+                  <Showcase project={project} active />
                 </div>
                 <div
                   className="case-nav"

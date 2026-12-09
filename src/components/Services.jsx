@@ -9,7 +9,7 @@ import useLetterField from "./useLetterField";
 const TITLE = ["Webs que captan", "clientes y", "automatizaciones", "que trabajan solas"];
 const LINES = [0, 1, 2, 3];
 
-// summary: the three service cards; children: blocks shown after the cards.
+// schema: the home page JSON-LD (ProfessionalService); summary: the three service cards; children: blocks after them.
 export default function Services({ schema, summary, children }) {
   const headRef = useRef(null);
   const titleRef = useRef(null);

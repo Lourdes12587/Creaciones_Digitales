@@ -44,6 +44,11 @@ for (const page of pages) {
   html = setMeta(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, page.description);
   html = setMeta(html, /(<meta name="twitter:title" content=")[^"]*(")/, title);
   html = setMeta(html, /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, page.description);
+  // Own Open Graph image per page (1200x630, public/og/), its alt from the page title.
+  const image = `${SITE}${page.ogImage || "/og/home.png"}`;
+  html = setMeta(html, /(<meta property="og:image" content=")[^"]*(")/, image);
+  html = setMeta(html, /(<meta name="twitter:image" content=")[^"]*(")/, image);
+  html = setMeta(html, /(<meta property="og:image:alt" content=")[^"]*(")/, title.replace(/ \| Clarea$/, " · Clarea"));
 
   if (page.notFound) {
     html = html.replace(/\s*<link rel="canonical"[^>]*>/, "");

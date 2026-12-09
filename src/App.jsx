@@ -379,6 +379,8 @@ const portfolioProjects = [
       [shotLuxProducto, "Ficha de producto", shotLuxProductoTablet, shotLuxProductoMobile],
     ],
     name: "DE LUX",
+    // Label shown on the card: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA",
     webType: "Tienda online",
   },
   {
@@ -400,6 +402,8 @@ const portfolioProjects = [
       [shotHuellaReservar, "Pide cita", shotHuellaReservarTablet, shotHuellaReservarMobile],
     ],
     name: "Huella Norte",
+    // Label shown on the card: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA",
     webType: "Agenda online (demo)",
   },
   {
@@ -426,6 +430,8 @@ const portfolioProjects = [
       [shotBlueReservas, "Formulario de reserva", shotBlueReservasTablet, shotBlueReservasMobile],
     ],
     name: "Blue Island Boats",
+    // Label shown on the card: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA",
     webType: "Web de reservas",
   },
   {
@@ -446,6 +452,8 @@ const portfolioProjects = [
       [shotZappiCarrito, "Carrito y pedido", shotZappiCarritoTablet, shotZappiCarritoMobile],
     ],
     name: "Zappi",
+    // Label shown on the card: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA",
     webType: "Carta con pedidos",
   },
   {
@@ -469,6 +477,8 @@ const portfolioProjects = [
       [shotYouPie, "Pie de página y radio", shotYouPieTablet, shotYouPieMobile],
     ],
     name: "You Eyes",
+    // Label shown on the card: "Cliente" or "Proyecto de demostración".
+    label: "TODO-MARIA",
     webType: "Medio digital",
   },
 ];
@@ -1180,7 +1190,7 @@ function PortfolioPage({ onChooseService }) {
           Webs hechas
         </h1>
         <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[38ch]">
-          Cuatro proyectos reales y una demo. Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
+          Ábrelos y pruébalos: reserva, pide presupuesto o llega hasta el final de un pedido.
         </p>
         <a
           href="/#contacto"
@@ -1201,7 +1211,8 @@ function PortfolioPage({ onChooseService }) {
           </div>
           <div className="grid12 mx-auto mt-10 max-w-4xl gap-y-8">
             <div className="col-span-12 lg:col-span-5">
-              <h2 id={`proyecto-${index}`} data-reveal className="t-lead font-medium">
+              <p data-reveal className="project-label">{project.label}</p>
+              <h2 id={`proyecto-${index}`} data-reveal className="t-lead mt-3 font-medium">
                 {project.name}
               </h2>
               <p data-reveal style={{ "--d": 1 }} className="t-small muted mt-3">

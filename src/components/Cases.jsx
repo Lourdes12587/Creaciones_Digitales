@@ -48,6 +48,7 @@ export default function Cases({ projects, navigate, Showcase, children }) {
         <div ref={panelRef} className="case-panel" role="region" aria-roledescription="carrusel" aria-label="Proyectos" aria-live="polite">
           <AnimatePresence mode="wait" initial={false} onExitComplete={restoreArrowFocus}>
             <motion.div key={project.name} {...swap}>
+              <p className="project-label">{project.label}</p>
               <h3 className="case-name">
                 {project.name} <span className="case-type">{project.webType}</span>
               </h3>

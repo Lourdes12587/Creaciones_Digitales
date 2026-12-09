@@ -40,6 +40,137 @@ export const agendaFaqs = [
   ["¿Cuánto tarda en estar lista?", "La demo con el nombre y los servicios de tu negocio, en 48 horas. La agenda, lista en unos 5 días desde que cerramos la propuesta."],
 ];
 
+// Who it is for, the same list as the "¿Para qué negocios sirve?" answer. Group classes (academies) are
+// left out on purpose: the agenda never books two clients at the same time.
+const mainAudience = ["Peluquerías caninas y felinas", "Clínicas veterinarias pequeñas"];
+const alsoFor = [
+  "Peluquerías y barberías",
+  "Centros de estética, uñas y pestañas",
+  "Fisioterapia, osteopatía y masajes",
+  "Psicología, nutrición y otras consultas",
+  "Entrenamiento personal",
+];
+
+// The main service page (/servicios/agenda-automatica) reuses the content of this landing page, for every
+// kind of business: what it is, how it works, who it is for, what it includes and the price.
+// Pet-only features ("Datos de la mascota") stay on the landing page.
+export const agendaGeneralFaqs = agendaFaqs.filter(([question]) => !["¿Para qué negocios sirve?", "¿Qué no incluye todavía?", "¿Cuánto tarda en estar lista?"].includes(question));
+
+export function AgendaDetails({ navigate, onChooseService }) {
+  const list = (items) => (
+    <ul className="agenda-list mt-3">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <>
+      <section aria-labelledby="agenda-que-es" className="section wrap">
+        <h2 id="agenda-que-es" data-reveal className="t-head max-w-[18ch]">
+          Qué es la agenda online
+        </h2>
+        <p data-reveal style={{ "--d": 1 }} className="t-lead mt-6 max-w-[44ch]">
+          Tus clientes reservan solos. Tú dejas de dar citas por WhatsApp.
+        </p>
+        <p data-reveal style={{ "--d": 2 }} className="mt-6 max-w-[60ch]">
+          Reservas 24 h desde el móvil, confirmación y recordatorio por email, y cada cita en tu Google Calendar.
+        </p>
+      </section>
+
+      <section aria-labelledby="agenda-como" className="section wrap">
+        <h2 id="agenda-como" data-reveal className="t-head">
+          Cómo funciona
+        </h2>
+        <ol className="agenda-steps">
+          {steps.map(([title, text], index) => (
+            <li key={title} data-reveal style={{ "--d": index }} className="agenda-step">
+              <span className="agenda-step-n" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3 className="agenda-step-title">{title}</h3>
+              <p className="agenda-step-text">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="agenda-negocios" className="section wrap">
+        <h2 id="agenda-negocios" data-reveal className="t-head max-w-[18ch]">
+          Para qué negocios
+        </h2>
+        <p data-reveal style={{ "--d": 1 }} className="mt-6 max-w-[60ch]">
+          Para negocios que trabajan con cita previa, de 1 a 6 profesionales, y que hoy dan las horas por WhatsApp o por teléfono.
+        </p>
+        <div className="grid12 mt-8 gap-y-8">
+          <div data-reveal className="col-span-12 lg:col-span-5">
+            <h3 className="font-semibold">Pensada sobre todo para</h3>
+            {list(mainAudience)}
+          </div>
+          <div data-reveal style={{ "--d": 1 }} className="col-span-12 lg:col-span-6 lg:col-start-7">
+            <h3 className="font-semibold">También sirve para</h3>
+            {list(alsoFor)}
+          </div>
+        </div>
+        <p data-reveal style={{ "--d": 2 }} className="mt-8 max-w-[60ch]">
+          ¿Tu negocio no está en la lista? Si atiendes con cita, escríbeme y lo vemos. Ejemplo por sector:{" "}
+          <a
+            href="/agenda-online"
+            onClick={(event) => {
+              event.preventDefault();
+              navigate("/agenda-online");
+            }}
+            className="link"
+          >
+            agenda online para peluquerías caninas y veterinarias
+          </a>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="agenda-incluye" className="catalog section wrap">
+        <h2 id="agenda-incluye" data-reveal className="catalog-title">
+          Qué incluye
+        </h2>
+        <ul className="catalog-grid">
+          {features
+            .filter(([title]) => title !== "Datos de la mascota")
+            .map(([title, text], index) => (
+              <li key={title} data-reveal style={{ "--d": index % 3 }} className="catalog-card">
+                <h3 className="catalog-name">{title}</h3>
+                <p className="catalog-text">{text}</p>
+              </li>
+            ))}
+        </ul>
+        <p data-reveal className="mt-10 max-w-[60ch]">El recordatorio por WhatsApp es un extra con presupuesto aparte.</p>
+      </section>
+
+      <section aria-labelledby="agenda-precio-servicio" className="agenda-price section wrap">
+        <div data-reveal className="on-accent task-cta">
+          <h2 id="agenda-precio-servicio" className="t-head max-w-[18ch]">
+            Precio
+          </h2>
+          <p className="t-lead mt-6 max-w-[48ch]">{AGENDA_PRICE}</p>
+          <p className="mt-6 max-w-[56ch]">Sin comisiones por reserva: pagas la puesta en marcha y la cuota mensual, y nada más.</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="/#contacto"
+              onClick={(event) => {
+                event.preventDefault();
+                onChooseService("agenda-automatica");
+              }}
+              className="btn"
+            >
+              Quiero mi agenda online <span className="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -115,6 +246,18 @@ export default function AgendaOnline({ navigate, onChooseService, whatsappUrl, c
         <div data-reveal style={{ "--d": 2 }} className="mt-8">
           {demoLink("btn btn-accent agenda-demo-btn")}
         </div>
+        <p data-reveal style={{ "--d": 2 }} className="mt-6">
+          <a
+            href="/servicios/agenda-automatica"
+            onClick={(event) => {
+              event.preventDefault();
+              navigate("/servicios/agenda-automatica");
+            }}
+            className="link"
+          >
+            Ver la agenda online para todo tipo de negocios <span className="arrow" aria-hidden="true">→</span>
+          </a>
+        </p>
       </section>
 
       <section aria-labelledby="agenda-funciones" className="catalog section wrap">

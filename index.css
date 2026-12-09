@@ -2312,3 +2312,14 @@
 .case-stage .case-arrow {
   background: var(--color-foreground);
 }
+
+/* Short dash lists on the agenda pages (who it is for). */
+.agenda-list {
+  display: grid;
+  gap: 8px;
+}
+
+.agenda-list li::before {
+  content: "— ";
+  color: var(--color-primary);
+}

@@ -9,7 +9,7 @@ import Services from "./components/Services";
 import Cases from "./components/Cases";
 import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
-import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
+import AgendaOnline, { AgendaDetails, agendaFaqs, agendaGeneralFaqs } from "./components/AgendaOnline";
 import Logo from "./components/Logo";
 import portfolioBlueIsland from "./assets/portfolio-blue-island.webp";
 import portfolioBlueIslandTablet from "./assets/portfolio-blue-island-tablet.webp";
@@ -106,7 +106,7 @@ const services = [
     fromPrice: "Desde 250 € + 29 €/mes + IVA",
     offer: "Oferta de lanzamiento",
     priceNote: AGENDA_PRICE,
-    landing: ["/agenda-online", "Ver la agenda online para peluquerías caninas y veterinarias"],
+    landing: ["/agenda-online", "Ejemplo por sector: agenda online para peluquerías caninas y veterinarias"],
     cta: "Quiero mi agenda online",
     slug: "agenda-automatica",
     image: shotHuellaReservarTablet,
@@ -1068,6 +1068,9 @@ function ServiceCatalog({ block, navigate }) {
 function ServicePage({ service, navigate, onChooseService }) {
   const otherServices = services.filter((other) => other.id !== service.id);
   const catalog = serviceCatalog.find((block) => catalogPage[block.id] === servicePath(service));
+  // The agenda page is the main page of the service: it adds the content of /agenda-online and its questions.
+  const isAgenda = service.id === "agenda-automatica";
+  const faqs = isAgenda ? [...service.faqs, ...agendaGeneralFaqs] : service.faqs;
 
   return (
     <div className={DARK_ROUTES.includes(servicePath(service)) ? "dark-page" : undefined}>
@@ -1137,7 +1140,9 @@ function ServicePage({ service, navigate, onChooseService }) {
 
       {catalog && <ServiceCatalog block={catalog} navigate={navigate} />}
 
-      <Faq items={service.faqs} title={`Preguntas frecuentes sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
+      {isAgenda && <AgendaDetails navigate={navigate} onChooseService={onChooseService} />}
+
+      <Faq items={faqs} title={`Preguntas frecuentes sobre ${service.short.toLowerCase()}`} id="preguntas-servicio" />
 
       <section aria-labelledby="otros-title" className="section wrap">
         <h2 id="otros-title" data-reveal className="t-lead mb-10 font-medium">

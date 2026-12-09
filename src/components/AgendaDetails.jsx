@@ -1,13 +1,12 @@
 // /servicios/agenda-automatica: the explanation of the online agenda for any business with appointments.
-// Only content that already exists on /agenda-online and on the home page, rearranged for any sector,
+// Content from src/agendaData.js and the home page, for any sector,
 // and drawn with the site's existing pieces (catalog cards, numbered steps, sector chips, the pink box).
 import { AGENDA_DEMO_URL, AGENDA_PRICE } from "../site";
-import { agendaFeatures, agendaSteps } from "./AgendaOnline";
+import { agendaFeatures, agendaSteps } from "../agendaData";
 
-// The /agenda-online features that are not specific to pets.
-const features = agendaFeatures.filter(([title]) => title !== "Datos de la mascota");
+const features = agendaFeatures;
 
-// From the "¿Para qué negocios sirve?" answer on /agenda-online.
+// Businesses the agenda is made for.
 const sectors = [
   "Peluquerías caninas y felinas",
   "Clínicas veterinarias",

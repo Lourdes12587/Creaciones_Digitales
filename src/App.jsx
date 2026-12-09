@@ -9,7 +9,7 @@ import Services from "./components/Services";
 import Cases from "./components/Cases";
 import Process from "./components/Process";
 import { SectorsAndReasons, ServiceSummary, WeeklyTaskCta } from "./components/HomeExtras";
-import AgendaOnline, { agendaFaqs } from "./components/AgendaOnline";
+import { agendaExtraFaqs } from "./agendaData";
 import AgendaDetails from "./components/AgendaDetails";
 import { imageSize } from "./imageSizes";
 import Mantenimiento from "./components/Mantenimiento";
@@ -77,7 +77,6 @@ const SHOW_LEGAL_NOTICE = true;
 const EMAIL = "ubedadesarrolloweb@gmail.com";
 const PHONE = "+34 697 955 919";
 const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
-const AGENDA_WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quiero una demo de la agenda online con el nombre y los servicios de mi negocio.")}`;
 
 // The real n8n flow behind the chat on this site.
 const FLOW_IMAGE = "/img/flujo-n8n-chatbot.png";
@@ -175,8 +174,7 @@ const services = [
       ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
       ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra opcional con presupuesto aparte.`],
       ["¿Cuánto tarda en estar lista?", "Unos 5 días desde que cerramos la propuesta, con 30 días de soporte incluidos."],
-      // The same answers as on /agenda-online.
-      ...agendaFaqs.filter(([question]) => ["¿Uso mi Google Calendar?", "¿Puedo bloquear vacaciones?", "¿Cobráis comisión?"].includes(question)),
+      ...agendaExtraFaqs,
     ],
   },
   {
@@ -574,13 +572,6 @@ export const SITE_PAGES = [
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription, ogImage: service.ogImage })),
   {
-    route: "/agenda-online",
-    title: "Agenda online para peluquerías caninas y veterinarias | Clarea",
-    ogImage: "/og/agenda-online.png",
-    description:
-      "Agenda online para peluquerías caninas y veterinarias de Barcelona: reservas 24 h, recordatorio por email y Google Calendar al día. Prueba la demo ahora.",
-  },
-  {
     route: "/portfolio",
     title: "Demos de webs y agendas online | Clarea",
     ogImage: "/og/portfolio.png",
@@ -684,10 +675,6 @@ function App({ initialRoute }) {
       <main id="contenido">
         {route === "/portfolio" ? (
           <PortfolioPage onChooseService={chooseService} />
-        ) : route === "/agenda-online" ? (
-          <AgendaOnline navigate={navigate} onChooseService={chooseService} whatsappUrl={AGENDA_WHATSAPP_URL}>
-            <Faq items={agendaFaqs} id="preguntas-agenda" />
-          </AgendaOnline>
         ) : route === "/privacidad" ? (
           <LegalPage title="Política de privacidad" intro="Cómo trato los datos que me envías a través de esta web, de forma clara y en pocas líneas." sections={privacySections} />
         ) : route === "/cookies" ? (

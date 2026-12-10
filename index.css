@@ -1104,6 +1104,10 @@
 }
 
 .cases-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 44px;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -1210,7 +1214,7 @@
 .case-stage .case-arrow:last-child  { transform: translateX(50%); }
 
 @media (max-width: 640px) {
-  .case-stage .case-arrow { width: 40px; height: 40px; }
+  .case-stage .case-arrow { width: 44px; height: 44px; }
   .case-stage .case-arrow:first-child,
   .case-stage .case-arrow:last-child { transform: none; }
 }
@@ -2364,4 +2368,21 @@
 
 .case-stage .case-arrow {
   background: var(--color-foreground);
+}
+
+/* Mobile: footer links tall enough to tap (44 px). */
+@media (max-width: 767px) {
+  .site-footer ul a,
+  .site-footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* The call button fits on one line from 360 px (it wrapped by half a pixel). */
+@media (min-width: 360px) {
+  .task-cta .btn {
+    white-space: nowrap;
+  }
 }

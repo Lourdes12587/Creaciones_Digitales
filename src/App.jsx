@@ -841,7 +841,7 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
         </div>
         <div className="mx-[-5%] h-[4%] min-h-2 rounded-b-xl bg-[#a9a7a2]" />
         {screens.length > 1 && (
-          <div className="mt-2 flex justify-center gap-1" role="group" aria-label={`Pantallas de ${project.name}`}>
+          <div className="mt-2 flex justify-center" role="group" aria-label={`Pantallas de ${project.name}`}>
             {screens.map(([, caption], index) => (
               <button
                 key={caption}
@@ -849,7 +849,7 @@ function DeviceShowcase({ project, eager = false, active = true, wide = false })
                 onClick={() => setScreen(index)}
                 aria-label={caption}
                 aria-pressed={index === screen}
-                className="grid h-6 place-items-center px-0.5"
+                className="-my-2.5 grid h-11 min-w-[44px] place-items-center"
               >
                 <span className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ${index === screen ? "w-5 bg-primary" : "w-1.5 bg-muted"}`} />
               </button>
@@ -1087,7 +1087,7 @@ function Contact({ selectedService, onServiceChange, navigate }) {
             · Barcelona
           </p>
           <p>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center gap-2">
               <Instagram size={16} strokeWidth={2} className="shrink-0" aria-hidden="true" />
               @holaclarea
             </a>
@@ -1570,7 +1570,7 @@ function Footer({ navigate, goToSection }) {
           {columns.map((column) => (
             <div key={column.title}>
               <p className="font-medium">{column.title}</p>
-              <ul className="muted mt-3 grid gap-2">
+              <ul className="muted mt-3 grid md:gap-2">
                 {column.links.map(([label, href]) => (
                   <li key={label}>
                     <a href={href.startsWith("/") ? href : `/${href}`} onClick={(event) => handleLink(event, href)} className="link no-underline hover:underline">
@@ -1584,7 +1584,7 @@ function Footer({ navigate, goToSection }) {
 
           <div className="col-span-2 sm:col-span-1">
             <p className="font-medium">Contacto</p>
-            <ul className="muted mt-3 grid gap-2">
+            <ul className="muted mt-3 grid md:gap-2">
               <li>
                 <a href="tel:+34697955919" className="link inline-flex items-center gap-2.5 no-underline hover:underline">
                   <Phone size={16} strokeWidth={2} className="shrink-0" aria-hidden="true" />

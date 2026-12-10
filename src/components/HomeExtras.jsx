@@ -1,4 +1,4 @@
-import { AGENDA_PRICE } from "../site";
+import { AGENDA_PRICE, CALL_URL } from "../site";
 // Home additions: the three service cards at the top of the services section, and three blocks recovered from
 // the page before the redesign (commit 8c9669f): sectors, reasons and the weekly-task call to action.
 // Texts are kept word for word; only the styles follow the current design.
@@ -101,7 +101,7 @@ export function SectorsAndReasons() {
           ))}
         </ul>
         <p data-reveal style={{ "--d": 2 }} className="home-band-note">
-          Cada sector tiene sus tareas repetidas. En la auditoría te digo cuáles compensa automatizar primero en el tuyo.
+          Cada sector tiene sus tareas repetidas. En la llamada gratuita te digo cuáles compensa automatizar primero en el tuyo.
         </p>
       </div>
 
@@ -128,8 +128,9 @@ export function WeeklyTaskCta() {
       <p className="t-lead mt-6 max-w-[44ch]">
         En 30 minutos la revisamos juntos y te digo las tres cosas que más compensa automatizar en tu negocio. Gratis y sin compromiso.
       </p>
-      <a href="#contacto" className="btn mt-8">
-        Pedir auditoría gratis <span className="arrow" aria-hidden="true">→</span>
+      <a href={CALL_URL} target="_blank" rel="noopener noreferrer" className="btn mt-8">
+        Reserva tu llamada gratuita <span className="arrow" aria-hidden="true">→</span>
+        <span className="sr-only"> (30 minutos, se abre en una pestaña nueva)</span>
       </a>
     </div>
   );

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { magneticButtons, revealOnScroll } from "./motionFx";
-import { AGENDA_DEMO_URL, AGENDA_PRICE, SITE_HOST, SITE_URL } from "./site";
+import { AGENDA_DEMO_URL, AGENDA_PRICE, CALL_URL, SITE_HOST, SITE_URL } from "./site";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
@@ -82,7 +82,6 @@ const INSTAGRAM_URL = "https://www.instagram.com/holaclarea/";
 const FLOW_IMAGE = "/img/flujo-n8n-chatbot.png";
 
 // Free call link, for the "¿Cuánto cuesta?" answers.
-const CALL_URL = "https://calendar.app.google/fZMY6UWmZ28qPEQa9";
 
 // Under the "Pide tu presupuesto" buttons.
 const QUOTE_NOTE = "Presupuesto cerrado en 48 h, sin compromiso.";
@@ -169,7 +168,7 @@ const services = [
     // Only the subtitle under the H1: no opening paragraph or promise line on this page.
     pageLead: "Tus clientes reservan solos, a cualquier hora, y reciben un recordatorio antes de cada cita.",
     faqs: [
-      ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la auditoría gratuita reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
+      ["¿Funciona con la agenda que ya uso?", "Depende de la herramienta. En la llamada gratuita de 30 minutos reviso cómo gestionas hoy las citas y te digo si conviene conectarla con lo que ya usas o montarla desde cero."],
       ["¿Cómo llegan los recordatorios?", "Por email, 24 horas antes de cada cita. El recordatorio por WhatsApp es un extra opcional."],
       ["¿Qué pasa si un cliente cancela?", "Cancela desde el enlace del email, sin llamarte, y el hueco queda libre en la agenda para que lo reserve otra persona."],
       ["¿Cuánto cuesta?", `${AGENDA_PRICE} El recordatorio por WhatsApp es un extra opcional con presupuesto aparte.`],
@@ -208,7 +207,7 @@ const services = [
     problem:
       "Copiar datos de un sitio a otro, mandar los mismos correos o pasar pedidos a una hoja de cálculo se come horas cada semana. Una automatización hace ese trabajo sola, sin errores y a cualquier hora.",
     faqs: [
-      ["¿Por dónde empezamos?", "Por la tarea que más horas os quita. En la auditoría gratuita de 30 minutos detectamos las tres que más compensa automatizar."],
+      ["¿Por dónde empezamos?", "Por la tarea que más horas os quita. En la llamada gratuita de 30 minutos detectamos las tres que más compensa automatizar."],
       ["¿Qué pasa si algo deja de funcionar?", "Entrego cada flujo probado y documentado, con 30 días de soporte. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
       ["¿Cuánto cuesta?", COST_ANSWER],
       ["¿Qué pasa después de la entrega?", "Tienes 30 días de soporte incluidos. Después, si quieres, puedes contratar un plan de mantenimiento mensual."],
@@ -995,7 +994,7 @@ function Contact({ selectedService, onServiceChange, navigate }) {
             Cuéntame qué repites cada semana y te digo cómo quitártelo de encima.
           </h2>
           <p data-reveal style={{ "--d": 1 }} className="muted mt-6 max-w-[34ch]">
-            La auditoría dura 30 minutos y es gratis. Te respondo en menos de 24 horas laborables.
+            La llamada dura 30 minutos y es gratis. Te respondo en menos de 24 horas laborables.
           </p>
         </div>
 
@@ -1407,7 +1406,7 @@ const privacySections = [
   ],
   [
     "Para qué los uso",
-    "Solo para responder a tu consulta, preparar la auditoría o el presupuesto que pides y hacer el seguimiento de esa conversación. No envío publicidad ni cedo tus datos a terceros con fines comerciales.",
+    "Solo para responder a tu consulta, preparar la llamada o el presupuesto que pides y hacer el seguimiento de esa conversación. No envío publicidad ni cedo tus datos a terceros con fines comerciales.",
   ],
   ["Base legal", "Tu consentimiento al enviar el formulario o escribirme, y la aplicación de medidas precontractuales cuando me pides un presupuesto."],
   [

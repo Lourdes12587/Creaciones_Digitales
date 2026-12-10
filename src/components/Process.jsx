@@ -9,7 +9,7 @@ const steps = [
     label: "Paso 1",
     lead: "Primero, me cuentas cómo trabajas. Son 30 minutos y no cuestan nada.",
     you: ["Tú, por WhatsApp", "Hola, tengo una clínica y cada semana se me escapan citas por olvidos."],
-    me: ["Lo que te llevas de la auditoría", "Las tres tareas que más compensa automatizar, en orden."],
+    me: ["Lo que te llevas de la llamada", "Las tres tareas que más compensa automatizar, en orden."],
   },
   {
     label: "Paso 2",

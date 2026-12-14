@@ -568,14 +568,14 @@ export const SITE_PAGES = [
     title: "Agenda online, webs y automatizaciones en Barcelona | Clarea",
     ogImage: "/og/home.png",
     description:
-      "Agendas online, webs y automatizaciones para pequeños negocios con cita en Barcelona. Cuéntame qué repites cada semana y te preparo un presupuesto en 48 h.",
+      "Desarrollo web, automatizaciones y agendas online para pequeños negocios de Barcelona. Webs que captan clientes, procesos que funcionan solos y reservas 24 h. Presupuesto en 48 h.",
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription, ogImage: service.ogImage })),
   {
     route: "/portfolio",
-    title: "Demos de webs y agendas online | Clarea",
+    title: "Proyectos de desarrollo web, automatizaciones y agendas online | Clarea",
     ogImage: "/og/portfolio.png",
-    description: "Demos de webs, tiendas online y agendas online de Clarea, estudio de Barcelona. Pruébalas como lo haría un cliente y pide la tuya sin compromiso.",
+    description: "Desarrollo web, automatizaciones con n8n e IA y agendas online de Clarea, estudio de Barcelona. Prueba las demos como lo haría un cliente y pide la tuya.",
   },
   {
     route: "/privacidad",

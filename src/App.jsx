@@ -568,7 +568,7 @@ export const SITE_PAGES = [
     title: "Agenda online, webs y automatizaciones en Barcelona | Clarea",
     ogImage: "/og/home.png",
     description:
-      "Desarrollo web, automatizaciones y agendas online para pequeños negocios de Barcelona. Webs que captan clientes, procesos que funcionan solos y reservas 24 h. Presupuesto en 48 h.",
+      "Desarrollo web, automatizaciones y agendas online para negocios y empresas de Barcelona. Webs que captan clientes, procesos que funcionan solos y reservas 24 h. Presupuesto en 48 h.",
   },
   ...services.map((service) => ({ route: servicePath(service), title: service.metaTitle, description: service.metaDescription, ogImage: service.ogImage })),
   {
